@@ -48,7 +48,11 @@ public class AnnualServiceRevenue {
 	}
 
 	public void displayInfo(){
-		// display yearly service revenue here
+        System.out.println("-=-= Annual Service Revenue =-=-");
+        System.out.println("Revenue ID: " + revenueId);
+        System.out.println("Year: " + targetYear);
+        System.out.println("Bills counted: " + bills.size());
+        System.out.printf("Total revenue: Php %.2f%n", calculateTotalRevenue());
 	}
 	// UUID Generator
 	public static String generateID() {
