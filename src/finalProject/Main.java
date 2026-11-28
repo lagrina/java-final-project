@@ -153,14 +153,14 @@ public class Main {
 
 	public static void displayUserDetails() {
 		input.nextLine();
-		System.out.print("Enter User ID (type cancel to return): ");
-		String userID = input.nextLine();
+		System.out.print("Enter User ID or last name (type cancel to return): ");
+		String searchUser = input.nextLine();
 
-		if (userID.equalsIgnoreCase("cancel")) {
+		if (searchUser.equalsIgnoreCase("cancel")) {
 			return;
 		} else {
 			for (User user : users) {
-				if (user.getUserID().equalsIgnoreCase(userID)) {
+				if (user.getUserID().equalsIgnoreCase(searchUser) || user.getLastName().equalsIgnoreCase(searchUser)) {
 					user.displayInfo();
 					return;
 				}
