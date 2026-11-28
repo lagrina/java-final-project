@@ -281,20 +281,28 @@ public class Main {
 
 	}
 
-	private static void displayUserBills() {
+	public static void displayUserBills() {
 		input.nextLine();
-		System.out.print("Enter User ID: ");
-		String userID = input.nextLine();
+		System.out.print("Enter User Lastname: ");
+		String findLastName = input.nextLine();
+
+		boolean found = false;
+		
 		for (User user : users) {
-			if (user.getUserID().equalsIgnoreCase(userID)) {
-				if (user.getBills().isEmpty()) {
-					System.out.println("No bills found.");
-				} else {
-					for (Bill bill : user.getBills()) {
+			if (user.getLastName().equalsIgnoreCase(findLastName)) {
+				found = true;
+				System.out.println(user.getUserID() + " | " + user.getFullName());
+
+				if(user.getAddress().isEmpty()){
+					System.out.println("No bills found for this user.");
+				}else{
+					for(Bill bill: user.getBills()){
 						bill.displayInfo();
 					}
 				}
-				return;
+			}
+			if(!found){
+				System.out.println("User not found.");
 			}
 		}
 		System.out.println("User not found.");
