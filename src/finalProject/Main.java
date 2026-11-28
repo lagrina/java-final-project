@@ -231,6 +231,7 @@ public class Main {
 		System.out.println("1. Generate new bill");
 		System.out.println("2. Display bills for a user");
 		System.out.println("0. Back");
+		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
 		case 1 -> generateBill();
@@ -260,8 +261,8 @@ public class Main {
 		}
 
 		System.out.println("Select discount:");
-
 		int i = 1;
+		
 		for (Discount discounts : Discount.values()) {
 			System.out.println(i++ + "." + discounts);
 		}
@@ -283,9 +284,8 @@ public class Main {
 
 	public static void displayUserBills() {
 		input.nextLine();
-		System.out.print("Enter User Lastname: ");
+		System.out.print("\nEnter User Lastname or User ID: ");
 		String findLastName = input.nextLine();
-
 		boolean found = false;
 		
 		for (User user : users) {
@@ -306,6 +306,7 @@ public class Main {
 			}
 		}
 		System.out.println("User not found.");
+		getUserResponse();
 	}
 
 	public static  void selectBillingOptions(){
@@ -319,11 +320,26 @@ public class Main {
 	public static void showSubscription() {
 		// NOT STARTED!
 	}
+
 	public static void showAnnualRevenue() {
 		System.out.println("=-=-=-=-= Annual Service Revenue =-=-=-=-=");
 		System.out.println("Input a year: ");
 	}
 
+	public static boolean getUserResponse(){
+		while(true){
+			System.out.print("\nDo you wish to search another user? (Y/N) ");
+			String response = input.nextLine().trim();
+
+			if(response.equalsIgnoreCase("Y")){
+				return true;
+			}else if(response.equalsIgnoreCase("N")){
+				return false;
+			}else{
+				System.out.println("Invalid input. Please enter Y or N.");
+			}
+		}
+	}
 	// UUID Generator 
 	public static String generateID(String prefix) {
 		UUID uuid = UUID.randomUUID();		
@@ -345,7 +361,6 @@ public class Main {
 			}
 
 		}
-
 		return null;
 	}
 	
