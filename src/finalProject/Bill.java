@@ -13,13 +13,13 @@ public class Bill {
 	private LocalDate datePaid;
 	private Subscription subscription;
 	
-	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance, LocalDate date) { //change the constructor parameters
+	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance, LocalDate datePaid) { //change the constructor parameters
 		this.billId = billId;
 		this.discount = discount;
 		this.user = user;
 		this.amountPaid = amountPaid;
 		this.outstandingBalance = outstandingBalance;
-		this.datePaid = date;
+		this.datePaid = datePaid;
 	}
 	
 	public LocalDate getDatePaid() {
