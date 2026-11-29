@@ -42,7 +42,7 @@ public class Main {
 		System.out.println("5. View Annual Service Revenue");
 		System.out.println("0. Exit");
 	}
-	// Manage user part (1)
+	// =========================== user management =========================== 
 	public static void manageUsers() {
 		clearDisplay();
 		System.out.println("\n=== User Management ===");
@@ -53,7 +53,6 @@ public class Main {
 		System.out.println("5. Delete existing user");
 		System.out.println("0. Back to main menu");
 		System.out.print("Select choice: ");
-
 
 		switch(input.nextInt()) {
 		case 1:
@@ -227,17 +226,21 @@ public class Main {
 		System.out.println("User not found.");
 	}
 
-	// billing options
+	// =========================== billing options =========================== 
 	private static void showBillingMenu() {
 		System.out.println("\n=== Billing Options ===");
 		System.out.println("1. Generate new bill");
 		System.out.println("2. Display bills for a user");
+		System.out.println("3. Display bills by year");
+		System.out.println("4. Mark a bill as paid"); // needs rephrasing
 		System.out.println("0. Back");
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
 		case 1 -> generateBill();
 		case 2 -> displayUserBills();
+		case 3 -> displayBillsByDate();
+		case 4 -> 
 		default -> 
 		{
 		}
@@ -332,6 +335,45 @@ public class Main {
 		getUserResponse();
 	}
 
+	public static void displayBillsByDate() {
+		input.nextLine();
+		System.out.println("Enter a year: ");
+		int year = input.nextInt();
+
+		for (User user : users) {
+			for (Bill bill : user.getBills()) {
+				if (bill.getDatePaid().getYear() == year) {
+					System.out.println(bill.getBillId() + " (" + user.getFullName() + ")");
+				}
+			}
+		}
+
+	}
+	
+	public static void payBill() {
+		input.nextLine();
+		System.out.print("\nEnter User ID or last name: ");
+		String searchUser = input.nextLine();
+		boolean found = false;
+
+		for (User user : users) {
+			if (user.getLastName().equalsIgnoreCase(searchUser) || user.getUserID().equalsIgnoreCase(searchUser)) {
+				found = true;
+
+				if( user.getAddress().isEmpty()) {
+					System.out.println("No bills found for this user.");
+				} else {
+					for(Bill bill: user.getBills()){
+						bill.displayInfo();
+					}
+				}
+			}
+			if(!found) {
+				System.out.println("User not found.");
+			}
+		}
+	}
+
 	public static  void selectBillingOptions(){
 		input.nextLine();
 	}
@@ -349,16 +391,16 @@ public class Main {
 		System.out.println("Input a year: ");
 	}
 
-	public static boolean getUserResponse(){
+	public static boolean getUserResponse() {
 		while(true){
 			System.out.print("\nDo you wish to search another user? (Y/N) ");
 			String response = input.nextLine().trim();
 
-			if(response.equalsIgnoreCase("Y")){
+			if (response.equalsIgnoreCase("Y")) {
 				return true;
-			}else if(response.equalsIgnoreCase("N")){
+			} else if (response.equalsIgnoreCase("N")) {
 				return false;
-			}else{
+			} else {
 				System.out.println("Invalid input. Please enter Y or N.");
 			}
 		}
