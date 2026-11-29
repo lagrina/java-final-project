@@ -9,12 +9,8 @@ public class Bill {
 	private Discount discount;
 	private double amountPaid;
 	private double outstandingBalance;
-//	private int year;
-//	private int month;
-//	private int date;
-	private LocalDate date;
-	private double discountAmount;
-	private double additionalFee;
+	private boolean isPaid;
+	private LocalDate datePaid;
 	private Subscription subscription;
 	
 	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance, LocalDate date) { //change the constructor parameters
@@ -23,9 +19,17 @@ public class Bill {
 		this.user = user;
 		this.amountPaid = amountPaid;
 		this.outstandingBalance = outstandingBalance;
-		this.date = date;
+		this.datePaid = date;
 	}
 	
+	public LocalDate getDatePaid() {
+		return datePaid;
+	}
+
+	public void setDatePaid(LocalDate datePaid) {
+		this.datePaid = datePaid;
+	}
+
 	public String getBillId() {
 		return billId;
 	}
@@ -51,28 +55,20 @@ public class Bill {
 		this.outstandingBalance = outstandingBalance;
 	}
 
-//	public int getYear() {
-//		return year;
-//	}
-//
-//	public void setYear(int year) {
-//		this.year = year;
-//	}
-//
-//	public int getMonth() {
-//		return month;
-//	}
-//
-//	public void setMonth(int month) {
-//		this.month = month;
-//	}
+	public boolean isPaid() {
+		return isPaid;
+	}
+
+	public void setPaid(boolean isPaid) {
+		this.isPaid = isPaid;
+	}
 
 	public LocalDate getDate() {
-		return date;
+		return datePaid;
 	}
 
 	public void setDate(LocalDate date) {
-		this.date = date;
+		this.datePaid = date;
 	}
 
 	// methods
