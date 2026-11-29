@@ -8,6 +8,7 @@ public enum NetworkBandwidth {
 	MBPS_10(799, "10Mbps - 56k Modem");
 
 	private double networkRate;
+	private String description;
 
 	NetworkBandwidth(double networkRate, String description) {
 		this.networkRate = networkRate;
