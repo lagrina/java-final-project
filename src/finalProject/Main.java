@@ -349,7 +349,7 @@ public class Main {
 		}
 
 	}
-	
+
 	public static void payBill() {
 		input.nextLine();
 		System.out.print("\nEnter User ID or last name: ");
@@ -378,8 +378,15 @@ public class Main {
 		input.nextLine();
 	}
 
+	//	=========================== SHOW PLANS ============================
 	public static void showPlans() {
-		// NOT STARTED!
+		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
+			System.out.println(
+					bandwidth.name() + " - " +
+					bandwidth.getDescription() + " - ₱" +
+					bandwidth.getNetworkRate()
+					);
+		}
 	}
 
 	public static void showSubscription() {
