@@ -391,8 +391,11 @@ public class Main {
 		}
 	}
 
-	public static void showSubscription() {
-		// NOT STARTED!
+	public static void showSubscription(String subscriptionType) {
+        Subscription subscription = new Subscription();
+        subscription.displayInfo(subscriptionType);
+}
+
 	}
 
 	public static void showAnnualRevenue() {
