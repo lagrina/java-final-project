@@ -18,7 +18,7 @@ public enum NetworkBandwidth {
 	public double getNetworkRate() {
 		return networkRate;
 	}
-	
+
 	public String getDescription() {
 		return description;
 	}

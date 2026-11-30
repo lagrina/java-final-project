@@ -1,6 +1,6 @@
 package finalProject;
 
-public enum Discount{
+public enum Discount {
 	PWD("PWD", 0.20),
 	SENIORCITIZEN("Senior Citizen", 0.20),
 	SEASONALREGULARDISCOUNT("Regular", 0.05),

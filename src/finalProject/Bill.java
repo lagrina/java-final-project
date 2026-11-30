@@ -12,8 +12,9 @@ public class Bill {
 	private boolean isPaid;
 	private LocalDate datePaid;
 	private Subscription subscription;
-	
-	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance, LocalDate datePaid) { //change the constructor parameters
+
+	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance,
+			LocalDate datePaid) { // change the constructor parameters
 		this.billId = billId;
 		this.discount = discount;
 		this.user = user;
@@ -21,7 +22,7 @@ public class Bill {
 		this.outstandingBalance = outstandingBalance;
 		this.datePaid = datePaid;
 	}
-	
+
 	public LocalDate getDatePaid() {
 		return datePaid;
 	}
@@ -39,8 +40,8 @@ public class Bill {
 	}
 
 	public Subscription getSubscriptionFee() {
-		return subscription; 
-		//get the network bandwidth of this on the subscription class
+		return subscription;
+		// get the network bandwidth of this on the subscription class
 	}
 
 	public void setSubscriptionFee(Subscription subscription) {
@@ -72,70 +73,74 @@ public class Bill {
 	}
 
 	// methods
-//	public double getTotalBill() {
-//		double rate = user.equals("REGULAR")
-//				? subscription.getNetworkBandwidth().getNetworkRate()
-//						: subscription.getUser().getSubscriptionRate();
-//
-//		if (user.equals("REGULAR")) rate += calculateAdditionalFee();
-//
-//		double discountRate = 0;
-//		// EXPLANATION! if discount is PWD or SENIORCITIZEN, 20%. kung may SEASONALREGULARDISCOUNT, then muna
-//		if (discount == Discount.PWD || discount == Discount.SENIORCITIZEN)
-//			discountRate = 0.20;
-//		else if (discount == Discount.SEASONALREGULARDISCOUNT)
-//			discountRate = 0.05;
-//		else if (discount == Discount.SEASONALPREMIUMDISCOUNT)
-//			discountRate = 0.10;
-//
-//		return rate - (rate * discountRate);
-//	}
+	// public double getTotalBill() {
+	// double rate = user.equals("REGULAR")
+	// ? subscription.getNetworkBandwidth().getNetworkRate()
+	// : subscription.getUser().getSubscriptionRate();
+	//
+	// if (user.equals("REGULAR")) rate += calculateAdditionalFee();
+	//
+	// double discountRate = 0;
+	// // EXPLANATION! if discount is PWD or SENIORCITIZEN, 20%. kung may
+	// SEASONALREGULARDISCOUNT, then muna
+	// if (discount == Discount.PWD || discount == Discount.SENIORCITIZEN)
+	// discountRate = 0.20;
+	// else if (discount == Discount.SEASONALREGULARDISCOUNT)
+	// discountRate = 0.05;
+	// else if (discount == Discount.SEASONALPREMIUMDISCOUNT)
+	// discountRate = 0.10;
+	//
+	// return rate - (rate * discountRate);
+	// }
 
 	public double getTotalDiscount() {
 		double rate = this.subscription.getNetworkBandwidth().getNetworkRate();
 
 		return rate * switch (this.discount) {
-		case PWD, SENIORCITIZEN -> 0.20;
-		case SEASONALREGULARDISCOUNT -> 0.05;
-		case SEASONALPREMIUMDISCOUNT -> 0.10;
-		default -> 1.0;
+			case PWD, SENIORCITIZEN -> 0.20;
+			case SEASONALREGULARDISCOUNT -> 0.05;
+			case SEASONALPREMIUMDISCOUNT -> 0.10;
+			default -> 1.0;
 		};
 	}
 
-	public double calculateAdditionalFee(){
+	public double calculateAdditionalFee() {
 		// for late payers and regular users only
 		double additionalFee = this.subscription.getNetworkBandwidth().getNetworkRate();
 		return additionalFee * 0.01;
 	}
-	//	check again this logic; if outstandingBalance >= getTotalBIll -> must pay the outstanding balance and the current bill
-//	public double calculateOutstandingBalance() {
-//		double totalAmountDue = this.getTotalBill() - this.amountPaid;
-//		if (totalAmountDue == 0) {
-//			return 0;
-//		} else {
-//			return totalAmountDue + getTotalBill();
-//		}
-//	}
-	
-//	public String getDueDate(){
-//		return date;	
-//	}
+	// check again this logic; if outstandingBalance >= getTotalBIll -> must pay the
+	// outstanding balance and the current bill
+	// public double calculateOutstandingBalance() {
+	// double totalAmountDue = this.getTotalBill() - this.amountPaid;
+	// if (totalAmountDue == 0) {
+	// return 0;
+	// } else {
+	// return totalAmountDue + getTotalBill();
+	// }
+	// }
 
-	public void displayInfo(){
-		//user info
-		System.out.println("Customer: " + user.getFirstName() + "(" + user.getUserID() +")");
-		
-		//subscription info
-		System.out.println("Discount Type: " + this.discount.getDescription()); 
+	// public String getDueDate(){
+	// return date;
+	// }
+
+	public void displayInfo() {
+		// user info
+		System.out.println("Customer: " + user.getFirstName() + "(" + user.getUserID() + ")");
+
+		// subscription info
+		System.out.println("Discount Type: " + this.discount.getDescription());
 		System.out.println("Discount Rate: " + this.discount.getDiscountRate());
-//		System.out.println("Net Total Bill: " + this.getTotalBill());
-//		System.out.println("Outstanding Balance: " + this.calculateOutstandingBalance());
+		// System.out.println("Net Total Bill: " + this.getTotalBill());
+		// System.out.println("Outstanding Balance: " +
+		// this.calculateOutstandingBalance());
 		System.out.println("Due Date: " + this.getDate());
 	}
+
 	// UUID Generator
 	public static String generateID() {
-		UUID uuid = UUID.randomUUID();		
-		String generatedID = uuid.toString().toUpperCase().substring(23,29);
+		UUID uuid = UUID.randomUUID();
+		String generatedID = uuid.toString().toUpperCase().substring(23, 29);
 		return generatedID;
 	}
 }
