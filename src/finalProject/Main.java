@@ -391,12 +391,63 @@ public class Main {
 		}
 	}
 
-	public static void showSubscription(String subscriptionType) {
-        Subscription subscription = new Subscription();
-        subscription.displayInfo(subscriptionType);
+public static void showSubscription(Scanner input) {
+    Subscription subscription = new Subscription();
+    boolean inSubscriptionMenu = true;
+
+    while (inSubscriptionMenu) {
+        System.out.println("\n=-=-=-=-= Subscription Plans =-=-=-=-=");
+        System.out.println("1. Premium User");
+        System.out.println("2. Regular User");
+        System.out.println("3.  Exit to Main Menu");
+        System.out.print("Enter your choice: ");
+
+        if (!input.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a number (1-3).");
+            input.next(); 
+            continue;
+        }
+
+        int choice = input.nextInt();
+        input.nextLine(); // consume newline
+
+        switch (choice) {
+            case 1:
+                subscription.displayInfo("premium");
+                waitForBackOption(input);
+                break;
+
+            case 2:
+                subscription.displayInfo("regular");
+                waitForBackOption(input);
+                break;
+
+            case 3:
+                System.out.println("Returning to Main Menu...");
+                inSubscriptionMenu = false;
+                break;
+
+            default:
+                System.out.println("Invalid choice. Please select 1, 2, or 3.");
+        }
+    }
 }
 
-	}
+// pause and return to the Premium/Regular selection menu
+private static void waitForBackOption(Scanner input) {
+    while (true) {
+        System.out.println("3. Back to Subscription Selection");
+        System.out.print("Enter option: ");
+
+        if (input.hasNextInt() && input.nextInt() == 0) {
+            input.nextLine();
+            break;
+        } else {
+            System.out.println("Invalid input. Press 0 to go back.");
+            input.nextLine();
+        }
+    }
+}
 
 	public static void showAnnualRevenue() {
 		System.out.println("=-=-=-=-= Annual Service Revenue =-=-=-=-=");
