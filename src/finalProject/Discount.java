@@ -29,6 +29,6 @@ public enum Discount{
 	}
 
 	public void displayInfo() {
-		// Formatting needed...
+		System.out.println("");
 	}
 }
