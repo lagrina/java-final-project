@@ -2,6 +2,7 @@ package finalProject;
 
 import java.util.*;
 import java.time.*;
+import java.time.format.DateTimeFormatter;
 
 public class Main {
 	public static final Scanner input = new Scanner(System.in);
@@ -244,7 +245,7 @@ public class Main {
 		case 1 -> generateBill();
 		case 2 -> displayUserBills();
 		case 3 -> displayBillsByDate();
-		case 4 -> 
+		// case 4 -> 
 		default -> 
 		{
 		}
@@ -279,36 +280,24 @@ public class Main {
 			System.out.println("Invalid discount choice.");
 			return;
 		}
+		Discount discount = Discount.values()[discountChoice - 1];		
 
-		System.out.println("=-=-= Due date =-=-=");
-
-		do {
-			try {
-				System.out.print("Year: ");
-				int year = input.nextInt();
-
-				System.out.print("Month: ");
-				int month = input.nextInt();
-
-				System.out.print("Day: ");
-				int day = input.nextInt();
-
-				date = LocalDate.of(year, month, day);
-				break;
-
-			} catch (DateTimeException e) {
-				System.out.println("Invalid date, try again");
-			}
-		} while (true);
-
-		Discount discount = Discount.values()[discountChoice - 1];
+		double totalBill = selectedUser.getSubscriptionRate();
+		double outstandingBalance = selectedUser.getSubscriptionRate();
+		System.out.print("Amount Paid: ");
+		double amountPaid = input.nextDouble();
+		input.nextLine();
+ 
+		System.out.println("=-=-= Billing Date =-=-=");
+		LocalDate dueDate = Bill.getDueDate(selectedUser);
+		System.out.print("Date Paid: ");
+		LocalDate datePaid = getFormattedDatePaid();
 		String billID = generateID("BILL");
-
-		Bill bill = new Bill(billID, discount, selectedUser, 1, 1, date);
+//change bill constructor
+		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
 		selectedUser.addBill(bill);
 		System.out.println("Added bill");
-		// REFINE~!
-
+		selectedUser.displayInfo();
 	}
 
 	public static void displayUserBills() {
@@ -381,6 +370,21 @@ public class Main {
 		input.nextLine();
 	}
 
+	public static LocalDate getFormattedDatePaid(){   
+		DateTimeFormatter inputDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+		while (true) {
+			String userInput = input.nextLine().trim();      
+			
+			try {    
+				return LocalDate.parse(userInput, inputDate);
+			} catch (Exception e) {   
+				System.out.println("Invalid date format.");  
+			}
+		}
+	}
+
+
 	// =========================== SHOW PLANS ============================
 	public static void showPlans() {
 		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
@@ -391,63 +395,9 @@ public class Main {
 		}
 	}
 
-public static void showSubscription(Scanner input) {
-    Subscription subscription = new Subscription();
-    boolean inSubscriptionMenu = true;
-
-    while (inSubscriptionMenu) {
-        System.out.println("\n=-=-=-=-= Subscription Plans =-=-=-=-=");
-        System.out.println("1. Premium User");
-        System.out.println("2. Regular User");
-        System.out.println("3.  Exit to Main Menu");
-        System.out.print("Enter your choice: ");
-
-        if (!input.hasNextInt()) {
-            System.out.println("Invalid input. Please enter a number (1-3).");
-            input.next(); 
-            continue;
-        }
-
-        int choice = input.nextInt();
-        input.nextLine(); // consume newline
-
-        switch (choice) {
-            case 1:
-                subscription.displayInfo("premium");
-                waitForBackOption(input);
-                break;
-
-            case 2:
-                subscription.displayInfo("regular");
-                waitForBackOption(input);
-                break;
-
-            case 3:
-                System.out.println("Returning to Main Menu...");
-                inSubscriptionMenu = false;
-                break;
-
-            default:
-                System.out.println("Invalid choice. Please select 1, 2, or 3.");
-        }
-    }
-}
-
-// pause and return to the Premium/Regular selection menu
-private static void waitForBackOption(Scanner input) {
-    while (true) {
-        System.out.println("3. Back to Subscription Selection");
-        System.out.print("Enter option: ");
-
-        if (input.hasNextInt() && input.nextInt() == 0) {
-            input.nextLine();
-            break;
-        } else {
-            System.out.println("Invalid input. Press 0 to go back.");
-            input.nextLine();
-        }
-    }
-}
+	public static void showSubscription() {
+		// NOT STARTED!
+	}
 
 	public static void showAnnualRevenue() {
 		System.out.println("=-=-=-=-= Annual Service Revenue =-=-=-=-=");
@@ -468,7 +418,6 @@ private static void waitForBackOption(Scanner input) {
 			}
 		}
 	}
-
 	// UUID Generator
 	public static String generateID(String prefix) {
 		UUID uuid = UUID.randomUUID();
