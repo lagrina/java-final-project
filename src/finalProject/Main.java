@@ -395,9 +395,39 @@ public class Main {
 		}
 	}
 
-	public static void showSubscription() {
-		// NOT STARTED!
-	}
+// ============ show subscription ==============
+public static void showSubscription() {
+    clearDisplay();
+
+    System.out.println("\n=-=-= User Subscriptions =-=-=");
+
+    if (users.isEmpty()) {
+        System.out.println("\nNo registered users found, please add a user.");
+    } else {
+        for (User user : users) {
+            System.out.println("\n=-=-= User Information =-=-=");
+            System.out.println("Name: " + user.getFullName());
+            System.out.println("User ID: " + user.getUserID());
+            System.out.println("User Type: " + user.getUserType());
+
+            Subscription subscription = user.getSubscription();
+
+            if (subscription != null) {
+                System.out.println("\n=-=-= Subscription Details =-=-=");
+                subscription.displayInfo();
+                subscription.displayInfo(user.getUserType());
+            } else {
+                System.out.println("No active subscription.");
+            }
+
+            System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+        }
+    }
+
+    System.out.print("\nPress enter to return to main menu...");
+    input.nextLine();
+    input.nextLine();
+}
 
 	public static void showAnnualRevenue() {
 		System.out.println("=-=-=-=-= Annual Service Revenue =-=-=-=-=");
