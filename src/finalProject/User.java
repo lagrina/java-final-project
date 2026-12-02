@@ -91,7 +91,7 @@ public abstract class User {
 	public abstract double getSubscriptionRate();
 
 	public void displayInfo() {
-		System.out.println("--User Information--");
+		System.out.println("\n--User Information--");
 		System.out.println("Full Name: " + getFullName());
 		System.out.println("User ID: " + userID);
 		System.out.println("Address: " + address);

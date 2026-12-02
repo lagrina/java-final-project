@@ -29,9 +29,10 @@ public class Bill {
 		this.isPaid = (this.outstandingBalance <= 0);
 	}
 
-	public double getTotalBill(){
+	public double getTotalBill() {
 		return this.totalBill;
 	}
+
 	public void setTotalBill(double totalBill) {
 		this.totalBill = totalBill;
 	}
@@ -47,7 +48,7 @@ public class Bill {
 	public User getUser() {
 		return user;
 	}
-	
+
 	public void setUser(User user) {
 		this.user = user;
 	}
@@ -113,7 +114,7 @@ public class Bill {
 
 		return rate - (rate * discountRate);
 	}
-	
+
 	public double getTotalDiscount() {
 		double rate = this.subscription.getNetworkBandwidth().getNetworkRate();
 
@@ -135,19 +136,22 @@ public class Bill {
 		return Math.max(0, remaining);
 	}
 
-	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
-	// it also identifies if the user's billing history from the previous month has been paid or not
+	// Automatic due date: 30th of month or end of February (steps back 1 month if
+	// cutoff not yet reached)
+	// it also identifies if the user's billing history from the previous month has
+	// been paid or not
 	public static LocalDate getDueDate(User user) {
 		LocalDate today = LocalDate.now();
-		boolean isEndOfFebruary = (today.getMonth() == Month.FEBRUARY && today.getDayOfMonth() == today.lengthOfMonth());
+		boolean isEndOfFebruary = (today.getMonth() == Month.FEBRUARY
+				&& today.getDayOfMonth() == today.lengthOfMonth());
 		boolean isCurrentMonthCutOff = (today.getDayOfMonth() >= 30) || isEndOfFebruary;
 		LocalDate currentCutOff = (today.getMonth() == Month.FEBRUARY)
-					? today.withDayOfMonth(today.lengthOfMonth())
-					: today.withDayOfMonth(30);
+				? today.withDayOfMonth(today.lengthOfMonth())
+				: today.withDayOfMonth(30);
 		LocalDate previousMonth = today.minusMonths(1);
 		LocalDate previousCutOff = (previousMonth.getMonth() == Month.FEBRUARY)
-					? previousMonth.withDayOfMonth(previousMonth.lengthOfMonth())
-					: previousMonth.withDayOfMonth(30);
+				? previousMonth.withDayOfMonth(previousMonth.lengthOfMonth())
+				: previousMonth.withDayOfMonth(30);
 
 		if (isCurrentMonthCutOff) {
 			return currentCutOff;
@@ -179,4 +183,3 @@ public class Bill {
 		}
 	}
 }
-

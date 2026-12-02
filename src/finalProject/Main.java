@@ -90,14 +90,12 @@ public class Main {
 		int userType = input.nextInt();
 
 		input.nextLine();
-
+		System.out.println("\n=-=-= User Information =-=-=");
 		System.out.print("First name: ");
 		String firstName = input.nextLine();
 
 		System.out.print("Last name: ");
 		String lastName = input.nextLine();
-
-		System.out.println("=-=-= Address =-=-=");
 
 		System.out.print("Barangay: ");
 		String barangay = input.nextLine();
@@ -105,6 +103,7 @@ public class Main {
 		System.out.print("Town: ");
 		String town = input.nextLine();
 
+		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
 		System.out.print("Select plan: ");
 		int bandwidth = input.nextInt();
@@ -242,13 +241,13 @@ public class Main {
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
-		case 1 -> generateBill();
-		case 2 -> displayUserBills();
-		case 3 -> displayBillsByDate();
-		// case 4 -> 
-		default -> 
-		{
-		}
+			case 1 -> generateBill();
+			case 2 -> displayUserBills();
+			case 3 -> displayBillsByDate();
+			// case 4 ->
+			default ->
+				{
+				}
 		}
 	}
 
@@ -270,7 +269,7 @@ public class Main {
 			return;
 		}
 
-		System.out.println("Select discount:");
+		System.out.println("\nSelect discount:");
 		displayDiscounts();
 
 		int discountChoice = input.nextInt();
@@ -280,20 +279,20 @@ public class Main {
 			System.out.println("Invalid discount choice.");
 			return;
 		}
-		Discount discount = Discount.values()[discountChoice - 1];		
+		Discount discount = Discount.values()[discountChoice - 1];
 
 		double totalBill = selectedUser.getSubscriptionRate();
 		double outstandingBalance = selectedUser.getSubscriptionRate();
 		System.out.print("Amount Paid: ");
 		double amountPaid = input.nextDouble();
 		input.nextLine();
- 
-		System.out.println("=-=-= Billing Date =-=-=");
+
+		System.out.println("\n=-=-= Billing Date =-=-=");
 		LocalDate dueDate = Bill.getDueDate(selectedUser);
 		System.out.print("Date Paid: ");
 		LocalDate datePaid = getFormattedDatePaid();
 		String billID = generateID("BILL");
-//change bill constructor
+		// change bill constructor
 		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
 		selectedUser.addBill(bill);
 		System.out.println("Added bill");
@@ -370,20 +369,19 @@ public class Main {
 		input.nextLine();
 	}
 
-	public static LocalDate getFormattedDatePaid(){   
+	public static LocalDate getFormattedDatePaid() {
 		DateTimeFormatter inputDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 		while (true) {
-			String userInput = input.nextLine().trim();      
-			
-			try {    
+			String userInput = input.nextLine().trim();
+
+			try {
 				return LocalDate.parse(userInput, inputDate);
-			} catch (Exception e) {   
-				System.out.println("Invalid date format.");  
+			} catch (Exception e) {
+				System.out.println("Invalid date format.");
 			}
 		}
 	}
-
 
 	// =========================== SHOW PLANS ============================
 	public static void showPlans() {
@@ -395,84 +393,84 @@ public class Main {
 		}
 	}
 
-// ============ show subscription ==============
-public static void showSubscription() {
+	// ============ show subscription ==============
+	public static void showSubscription() {
 
-    System.out.println("\n=-=-= User Subscriptions =-=-=");
+		System.out.println("\n=-=-= User Subscriptions =-=-=");
 
-    if (users.isEmpty()) {
-        System.out.println("\nNo registered users found, please add a user.");
-    } else {
-        for (User user : users) {
-            System.out.println("\n=-=-= User Information =-=-=");
-            System.out.println("Name: " + user.getFullName());
-            System.out.println("User ID: " + user.getUserID());
-            System.out.println("User Type: " + user.getUserType());
+		if (users.isEmpty()) {
+			System.out.println("\nNo registered users found, please add a user.");
+		} else {
+			for (User user : users) {
+				System.out.println("\n=-=-= User Information =-=-=");
+				System.out.println("Name: " + user.getFullName());
+				System.out.println("User ID: " + user.getUserID());
+				System.out.println("User Type: " + user.getUserType());
 
-            Subscription subscription = user.getSubscription();
+				Subscription subscription = user.getSubscription();
 
-            if (subscription != null) {
-                System.out.println("\n=-=-= Subscription Details =-=-=");
-                subscription.displayInfo();
-                subscription.displayInfo(user.getUserType());
-            } else {
-                System.out.println("No active subscription.");
-            }
+				if (subscription != null) {
+					System.out.println("\n=-=-= Subscription Details =-=-=");
+					subscription.displayInfo();
+					subscription.displayInfo(user.getUserType());
+				} else {
+					System.out.println("No active subscription.");
+				}
 
-            System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
-        }
-    }
+				System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+			}
+		}
 
-    System.out.print("\nPress enter to return to main menu...");
-    input.nextLine();
-    input.nextLine();
-}
+		System.out.print("\nPress enter to return to main menu...");
+		input.nextLine();
+		input.nextLine();
+	}
 
-    // =========================== SHOW ANNUAL REVENUE ============================
+	// =========================== SHOW ANNUAL REVENUE ============================
 
-    public static void showAnnualRevenue() {
-        System.out.print("Input desired year to view the revenue: ");
-        int year = input.nextInt();
+	public static void showAnnualRevenue() {
+		System.out.print("Input desired year to view the revenue: ");
+		int year = input.nextInt();
 
-        // Create the annual revenue object
-        AnnualServiceRevenue annualRevenue = new AnnualServiceRevenue(year);
+		// Create the annual revenue object
+		AnnualServiceRevenue annualRevenue = new AnnualServiceRevenue(year);
 
-        // Check every user's bills
-        for (User user : users) {
-            for (Bill bill : user.getBills()) {
-                annualRevenue.addBill(bill);
-            }
-        }
+		// Check every user's bills
+		for (User user : users) {
+			for (Bill bill : user.getBills()) {
+				annualRevenue.addBill(bill);
+			}
+		}
 
-        // Display the annual total
-        annualRevenue.displayInfo();
+		// Display the annual total
+		annualRevenue.displayInfo();
 
-        System.out.print("Would you like to view a specific month's revenue? (Y/N): ");
-        String answer = input.next();
+		System.out.print("Would you like to view a specific month's revenue? (Y/N): ");
+		String answer = input.next();
 
-        if (answer.equalsIgnoreCase("Y")) {
-            String[] monthNames = {"January", "February", "March", "April", "May", "June", "July", "August",
-                "September", "October", "November", "December"};
+		if (answer.equalsIgnoreCase("Y")) {
+			String[] monthNames = { "January", "February", "March", "April", "May", "June", "July", "August",
+					"September", "October", "November", "December" };
 
-            System.out.println("Select a month:");
-            for (int i = 0; i < monthNames.length; i++) {
-                System.out.println((i + 1) + ". " + monthNames[i]);
-            }
+			System.out.println("Select a month:");
+			for (int i = 0; i < monthNames.length; i++) {
+				System.out.println((i + 1) + ". " + monthNames[i]);
+			}
 
-            System.out.print("Enter month number: ");
-            int month = input.nextInt();
+			System.out.print("Enter month number: ");
+			int month = input.nextInt();
 
-            if (month >= 1 && month <= 12) {
-                double monthlyRevenue = annualRevenue.calculateMonthlyRevenue(month);
+			if (month >= 1 && month <= 12) {
+				double monthlyRevenue = annualRevenue.calculateMonthlyRevenue(month);
 
-                System.out.printf("Revenue for %s %d: PHP %.2f%n", monthNames[month - 1], year, monthlyRevenue);
-            } else {
-                System.out.println("Invalid month.");
-            }
-        } else {
-            System.out.println("Returning to the main menu.");
-        }
-    }
+				System.out.printf("Revenue for %s %d: PHP %.2f%n", monthNames[month - 1], year, monthlyRevenue);
+			} else {
+				System.out.println("Invalid month.");
+			}
+		} else {
+			System.out.println("Returning to the main menu.");
+		}
+	}
 
 	public static boolean getUserResponse() {
 		while (true) {
@@ -488,6 +486,7 @@ public static void showSubscription() {
 			}
 		}
 	}
+
 	// UUID Generator
 	public static String generateID(String prefix) {
 		UUID uuid = UUID.randomUUID();
