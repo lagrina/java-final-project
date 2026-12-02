@@ -427,10 +427,51 @@ public static void showSubscription() {
     input.nextLine();
     input.nextLine();
 }
-
+// =========================== SHOW ANNUAL REVENUE ============================
 	public static void showAnnualRevenue() {
-		System.out.println("=-=-=-=-= Annual Service Revenue =-=-=-=-=");
-		System.out.println("Input a year: ");
+		System.out.println("Input desired year to view the revenue: ");
+		int year = input.nextInt();
+
+		double annualRevenue = 0;
+		double[] monthlyRevenue = new double[12];
+
+		for (User user : users) {
+			for (Bill bill : user.getBills()) {
+				if (bill.getDatePaid() != null && bill.getDatePaid().getYear() == year) {
+					double amount = bill.getTotalBill();
+					annualRevenue += amount;
+
+					int month = bill.getDatePaid().getMonthValue() - 1;
+					monthlyRevenue[month] += amount;
+				}
+			}
+		}
+
+		System.out.println("Annual Service Revenue for " + year + ": PHP " + annualRevenue);
+		System.out.println("Would you like to view a specific month's revenue? (Y/N): ");
+		String answer = input.next();
+
+		if (answer.equalsIgnoreCase("Y")) {
+			String[] monthNames = { "January", "February", "March", "April", "May", "June", "July", "August",
+					"September", "October", "November", "December" };
+
+			System.out.println("Select a month:");
+			for (int i = 0; i < monthNames.length; i++) {
+				System.out.println((i + 1) + ". " + monthNames[i]);
+			}
+
+			System.out.println("Enter number of month: "); 
+			int month = input.nextInt();
+
+			if (month >= 1 && month <= 12) {
+				System.out.println("Monthly Revenue for " + year);
+				System.out.println("Revenue for " + monthNames[month - 1] + ": PHP " + monthlyRevenue[month - 1]);
+			} else {
+				System.out.println("Invalid month.");
+			}
+		} else {
+			System.out.println("Returning to the main menu.");
+		}
 	}
 
 	public static boolean getUserResponse() {
