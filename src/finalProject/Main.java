@@ -397,7 +397,6 @@ public class Main {
 
 // ============ show subscription ==============
 public static void showSubscription() {
-    clearDisplay();
 
     System.out.println("\n=-=-= User Subscriptions =-=-=");
 
