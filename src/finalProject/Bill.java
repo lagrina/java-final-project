@@ -1,34 +1,39 @@
 package finalProject;
 
-import java.util.UUID;
 import java.time.LocalDate;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
 
 public class Bill {
 	private String billId;
 	private User user;
+	private Subscription subscription;
 	private Discount discount;
+	private double totalBill;
 	private double amountPaid;
 	private double outstandingBalance;
 	private boolean isPaid;
 	private LocalDate datePaid;
-	private Subscription subscription;
+	private LocalDate dueDate;
 
-	public Bill(String billId, Discount discount, User user, double amountPaid, double outstandingBalance,
-			LocalDate datePaid) { // change the constructor parameters
+	public Bill(String billId, Discount discount, User user, double amountPaid, LocalDate dueDate, LocalDate datePaid) {
 		this.billId = billId;
 		this.discount = discount;
 		this.user = user;
+		this.subscription = user.getSubscription();
 		this.amountPaid = amountPaid;
-		this.outstandingBalance = outstandingBalance;
+		this.dueDate = dueDate;
 		this.datePaid = datePaid;
+		this.totalBill = calculateTotalBill();
+		this.outstandingBalance = calculateOutstandingBalance();
+		this.isPaid = (this.outstandingBalance <= 0);
 	}
 
-	public LocalDate getDatePaid() {
-		return datePaid;
+	public double getTotalBill(){
+		return this.totalBill;
 	}
-
-	public void setDatePaid(LocalDate datePaid) {
-		this.datePaid = datePaid;
+	public void setTotalBill(double totalBill) {
+		this.totalBill = totalBill;
 	}
 
 	public String getBillId() {
@@ -39,13 +44,22 @@ public class Bill {
 		this.billId = billId;
 	}
 
-	public Subscription getSubscriptionFee() {
-		return subscription;
-		// get the network bandwidth of this on the subscription class
+	public User getUser() {
+		return user;
+	}
+	
+	public void setUser(User user) {
+		this.user = user;
 	}
 
-	public void setSubscriptionFee(Subscription subscription) {
-		this.subscription = subscription;
+	public double getAmountPaid() {
+		return amountPaid;
+	}
+
+	public void setAmountPaid(double amountPaid) {
+		this.amountPaid = amountPaid;
+		this.outstandingBalance = calculateOutstandingBalance();
+		this.isPaid = (this.outstandingBalance <= 0);
 	}
 
 	public double getOutstandingBalance() {
@@ -64,35 +78,42 @@ public class Bill {
 		this.isPaid = isPaid;
 	}
 
-	public LocalDate getDate() {
+	public LocalDate getDatePaid() {
 		return datePaid;
 	}
 
-	public void setDate(LocalDate date) {
-		this.datePaid = date;
+	public void setDatePaid(LocalDate datePaid) {
+		this.datePaid = datePaid;
 	}
 
-	// methods
-	// public double getTotalBill() {
-	// double rate = user.equals("REGULAR")
-	// ? subscription.getNetworkBandwidth().getNetworkRate()
-	// : subscription.getUser().getSubscriptionRate();
-	//
-	// if (user.equals("REGULAR")) rate += calculateAdditionalFee();
-	//
-	// double discountRate = 0;
-	// // EXPLANATION! if discount is PWD or SENIORCITIZEN, 20%. kung may
-	// SEASONALREGULARDISCOUNT, then muna
-	// if (discount == Discount.PWD || discount == Discount.SENIORCITIZEN)
-	// discountRate = 0.20;
-	// else if (discount == Discount.SEASONALREGULARDISCOUNT)
-	// discountRate = 0.05;
-	// else if (discount == Discount.SEASONALPREMIUMDISCOUNT)
-	// discountRate = 0.10;
-	//
-	// return rate - (rate * discountRate);
-	// }
+	public LocalDate getDueDate() {
+		return dueDate;
+	}
 
+	public void setDueDate(LocalDate dueDate) {
+		this.dueDate = dueDate;
+	}
+
+	private double calculateTotalBill() {
+		boolean isRegular = user.getUserType().equalsIgnoreCase("REGULAR");
+		double rate = isRegular
+				? subscription.getNetworkBandwidth().getNetworkRate()
+				: user.getSubscriptionRate();
+
+		if (isRegular && datePaid != null && dueDate != null && datePaid.isAfter(dueDate)) {
+			rate += calculateAdditionalFee();
+		}
+
+		double discountRate = switch (discount) {
+			case PWD, SENIORCITIZEN -> 0.20;
+			case SEASONALREGULARDISCOUNT -> 0.05;
+			case SEASONALPREMIUMDISCOUNT -> 0.10;
+			default -> 0.0;
+		};
+
+		return rate - (rate * discountRate);
+	}
+	
 	public double getTotalDiscount() {
 		double rate = this.subscription.getNetworkBandwidth().getNetworkRate();
 
@@ -100,47 +121,62 @@ public class Bill {
 			case PWD, SENIORCITIZEN -> 0.20;
 			case SEASONALREGULARDISCOUNT -> 0.05;
 			case SEASONALPREMIUMDISCOUNT -> 0.10;
-			default -> 1.0;
+			default -> 0.0;
 		};
 	}
 
 	public double calculateAdditionalFee() {
-		// for late payers and regular users only
-		double additionalFee = this.subscription.getNetworkBandwidth().getNetworkRate();
-		return additionalFee * 0.01;
+		double baseRate = this.subscription.getNetworkBandwidth().getNetworkRate();
+		return baseRate * 0.01;
 	}
-	// check again this logic; if outstandingBalance >= getTotalBIll -> must pay the
-	// outstanding balance and the current bill
-	// public double calculateOutstandingBalance() {
-	// double totalAmountDue = this.getTotalBill() - this.amountPaid;
-	// if (totalAmountDue == 0) {
-	// return 0;
-	// } else {
-	// return totalAmountDue + getTotalBill();
-	// }
-	// }
 
-	// public String getDueDate(){
-	// return date;
-	// }
+	public double calculateOutstandingBalance() {
+		double remaining = calculateTotalBill() - amountPaid;
+		return Math.max(0, remaining);
+	}
+
+	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
+	// it also identifies if the user's billing history from the previous month has been paid or not
+	public static LocalDate getDueDate(User user) {
+		LocalDate today = LocalDate.now();
+		boolean isEndOfFebruary = (today.getMonth() == Month.FEBRUARY && today.getDayOfMonth() == today.lengthOfMonth());
+		boolean isCurrentMonthCutOff = (today.getDayOfMonth() >= 30) || isEndOfFebruary;
+		LocalDate currentCutOff = (today.getMonth() == Month.FEBRUARY)
+					? today.withDayOfMonth(today.lengthOfMonth())
+					: today.withDayOfMonth(30);
+		LocalDate previousMonth = today.minusMonths(1);
+		LocalDate previousCutOff = (previousMonth.getMonth() == Month.FEBRUARY)
+					? previousMonth.withDayOfMonth(previousMonth.lengthOfMonth())
+					: previousMonth.withDayOfMonth(30);
+
+		if (isCurrentMonthCutOff) {
+			return currentCutOff;
+		}
+
+		boolean hasPreviousMonthBill = false;
+		for (Bill existingBills : user.getBills()) {
+			if (previousCutOff.equals(existingBills.getDueDate())) {
+				hasPreviousMonthBill = true;
+				break;
+			}
+		}
+		return hasPreviousMonthBill ? currentCutOff : previousCutOff;
+	}
 
 	public void displayInfo() {
-		// user info
-		System.out.println("Customer: " + user.getFirstName() + "(" + user.getUserID() + ")");
-
-		// subscription info
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		System.out.println("Bill ID: " + this.billId);
+		System.out.println("Customer: " + user.getFullName() + " (" + user.getUserID() + ")");
 		System.out.println("Discount Type: " + this.discount.getDescription());
 		System.out.println("Discount Rate: " + this.discount.getDiscountRate());
-		// System.out.println("Net Total Bill: " + this.getTotalBill());
-		// System.out.println("Outstanding Balance: " +
-		// this.calculateOutstandingBalance());
-		System.out.println("Due Date: " + this.getDate());
-	}
-
-	// UUID Generator
-	public static String generateID() {
-		UUID uuid = UUID.randomUUID();
-		String generatedID = uuid.toString().toUpperCase().substring(23, 29);
-		return generatedID;
+		System.out.printf("Net Total Bill: Php %.2f%n", this.calculateAdditionalFee());
+		System.out.printf("Amount Paid: Php %.2f%n", this.amountPaid);
+		System.out.printf("Outstanding Balance: Php %.2f%n", this.outstandingBalance);
+		System.out.println("Status: " + (this.isPaid ? "PAID" : "UNPAID"));
+		System.out.println("Due Date: " + this.dueDate.format(formatter));
+		if (this.datePaid != null) {
+			System.out.println("Date Paid: " + this.datePaid.format(formatter));
+		}
 	}
 }
+
