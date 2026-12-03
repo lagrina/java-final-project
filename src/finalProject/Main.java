@@ -33,7 +33,7 @@ public class Main {
 	}
 
 	public static void displayMenu() {
-		System.out.println("=-=-=-=-=- Main Menu -=-=-=-=-=");
+		System.out.println("\n=-=-=-=-=- Main Menu -=-=-=-=-=");
 		System.out.println("1. User Management");
 		System.out.println("2. Billing Options");
 		System.out.println("3. View Plans and Rate");
@@ -110,7 +110,7 @@ public class Main {
 		subscription.displayInfo();
 
 		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
-		System.out.print("Press enter to return to main menu...");
+		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
 	}
 
@@ -120,7 +120,7 @@ public class Main {
 			System.out.println("User is empty, please add a user.");
 			manageUsers();
 		} else {
-			System.out.println("=-=-= Users List =-=-=");
+			System.out.println("\n=-=-= Users List =-=-=");
 
 			int counter = 1;
 
@@ -129,7 +129,6 @@ public class Main {
 				counter++;
 			}
 			System.out.println("Press enter to return to the menu.");
-			input.nextLine();
 			input.nextLine();
 			manageUsers();
 		}
@@ -243,7 +242,7 @@ public class Main {
 			return;
 		}
 
-		System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
+		System.out.println("\n=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
 		displayDiscounts();
 		System.out.println("\nSelect discount:");
 
@@ -270,7 +269,7 @@ public class Main {
 		// change bill constructor
 		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
 		selectedUser.addBill(bill);
-		System.out.println("Added bill");
+		System.out.println("Added bill.");
 		bill.displayInfo();
 	}
 
@@ -283,7 +282,8 @@ public class Main {
 		for (User user : users) {
 			if (user.getLastName().equalsIgnoreCase(searchUser) || user.getUserID().equalsIgnoreCase(searchUser)) {
 				found = true;
-				System.out.println(user.getUserID() + " | " + user.getFullName());
+				System.out.println("\n----- Bill Information -----");
+				System.out.println("");
 
 				if (user.getAddress().isEmpty()) {
 					System.out.println("No bills found for this user.");
@@ -297,7 +297,6 @@ public class Main {
 				System.out.println("User not found.");
 			}
 		}
-		System.out.println("User not found.");
 		getUserResponse();
 	}
 
@@ -487,7 +486,7 @@ public class Main {
 
 	public static boolean getUserResponse() {
 		while (true) {
-			System.out.print("\nDo you wish to search another user? (Y/N) ");
+			System.out.print("\nDo you wish to search another user? (Y/N): ");
 			String response = input.nextLine().trim();
 
 			if (response.equalsIgnoreCase("Y")) {
