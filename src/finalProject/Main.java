@@ -17,13 +17,13 @@ public class Main {
 			try {
 				displayMenu();
 				switch (readInt("Select an option: ", 1, 5)) {
-				case 1 -> manageUsers(); // FINISHED
-				case 2 -> showBillingMenu(); // IN PROGRESS
-				case 3 -> showPlans(); //started
-				case 4 -> showSubscription(); // started; free for recheck
-				case 5 -> showAnnualRevenue(); // Finished
-				case 0 -> running = false;
-				default -> System.out.println("Invalid choice, try again!");
+					case 1 -> manageUsers(); // FINISHED
+					case 2 -> showBillingMenu(); // IN PROGRESS
+					case 3 -> showPlans(); //Finished, for checking
+					case 4 -> showSubscription(); // started; free for recheck
+					case 5 -> showAnnualRevenue(); // Finished
+					case 0 -> running = false;
+					default -> System.out.println("Invalid choice, try again!");
 				}
 
 			} catch (Exception e) {
@@ -56,25 +56,25 @@ public class Main {
 		System.out.print("Select choice: ");
 
 		switch (readInt("Select choice: ", 0, 5)) {
-		case 1:
-			createUser();
-			break;
-		case 2:
-			displayUsers();
-			break;
-		case 3:
-			displayUserDetails();
-			break;
-		case 4:
-			displayUserSubscription();
-			break;
-		case 5:
-			deleteUser();
-			break;
-		case 0:
-			return;
-		default:
-			System.out.println("Invalid choice, try again!");
+			case 1:
+				createUser();
+				break;
+			case 2:
+				displayUsers();
+				break;
+			case 3:
+				displayUserDetails();
+				break;
+			case 4:
+				displayUserSubscription();
+				break;
+			case 5:
+				deleteUser();
+				break;
+			case 0:
+				return;
+			default:
+				System.out.println("Invalid choice, try again!");
 		}
 	}
 
@@ -87,7 +87,7 @@ public class Main {
 		int userType = readInt("Select user type: ", 1, 2);
 
 		System.out.println("\n=-=-= User Information =-=-=");
-		
+
 		String firstName = readNonBlank("First name: ");
 
 		String lastName = readNonBlank("Last name: ");
@@ -98,7 +98,7 @@ public class Main {
 
 		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
-		
+
 		int bandwidth = readInt("Select plan: ", 1, 10);
 
 		NetworkBandwidth bandwidthChoice = NetworkBandwidth.values()[bandwidth - 1];
@@ -109,11 +109,11 @@ public class Main {
 		Subscription subscription = new Subscription(subscriptionID, bandwidthChoice);
 
 		switch (userType) {
-		case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-				subscription));
-		case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-				subscription));
-		default -> System.out.println("Invalid choice, try again.");
+			case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+					subscription));
+			case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+					subscription));
+			default -> System.out.println("Invalid choice, try again.");
 		}
 
 		System.out.println("\nSuccessfully added: ");
@@ -233,13 +233,13 @@ public class Main {
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
-		case 1 -> generateBill();
-		case 2 -> displayUserBills();
-		case 3 -> displayBillsByDate();
-		// case 4 ->
-		default ->
-		{
-		}
+			case 1 -> generateBill();
+			case 2 -> displayUserBills();
+			case 3 -> displayBillsByDate();
+			// case 4 ->
+			default ->
+				{
+				}
 		}
 	}
 
@@ -377,17 +377,22 @@ public class Main {
 
 	// =========================== SHOW PLANS ============================
 	public static void showPlans() {
-		System.out.println("\n=-=-= Plans and Rate =-=-=");
+		System.out.println("\n=-=-=-=-=-=-=-=-= Plans and Rate =-=-=-=-=-=-=-=-=");
+		System.out.printf("%-10s | %-10s | %-10s | %-10s%n",
+				"Plan", "Speed", "Package", "Rate");
+		System.out.println("-----------+------------+------------+----------------");
+
 		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
-			System.out.println(
-					bandwidth.name() + " - " +
-							bandwidth.getDescription() + " - ₱" +
-							bandwidth.getNetworkRate());
+			String[] details = bandwidth.getDescription().split(" -", 2);
+			System.out.printf("%-10s | %-10s | %-10s | Php%,10.2f%n",
+					bandwidth.name(),
+					details[0],
+					details[1],
+					bandwidth.getNetworkRate());
 		}
-				System.out.print("\nPress enter to return to main menu...");
+		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
 	}
-
 
 	// ============ show subscription ==============
 	public static void showSubscription() {
@@ -530,7 +535,7 @@ public class Main {
 		}
 	}
 	// ================== Helper methods for user inputs ==============
-	
+
 	public static String readLine(String prompt) {
 		System.out.print(prompt);
 		try {
@@ -579,12 +584,14 @@ public class Main {
 			System.out.println("This field cannot be empty.");
 		}
 	}
-	
+
 	public static boolean readYesNo(String prompt) {
 		while (true) {
 			String line = readLine(prompt);
-			if (line.equalsIgnoreCase("Y")) return true;
-			if (line.equalsIgnoreCase("N")) return false;
+			if (line.equalsIgnoreCase("Y"))
+				return true;
+			if (line.equalsIgnoreCase("N"))
+				return false;
 			System.out.println("Invalid input. Please enter Y or N!");
 		}
 	}

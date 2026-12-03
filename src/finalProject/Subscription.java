@@ -12,7 +12,6 @@ public class Subscription {
         this.networkBandwidth = networkBandwidth;
     }
 
-    
     public String getSubscriptionName() {
         return subscriptionName;
     }
@@ -20,7 +19,7 @@ public class Subscription {
     public void setSubscriptionName(String subscriptionName) {
         this.subscriptionName = subscriptionName;
     }
-    
+
     public User getUser() {
         return user;
     }
@@ -36,30 +35,30 @@ public class Subscription {
     public void setNetworkBandwidth(NetworkBandwidth networkBandwidth) {
         this.networkBandwidth = networkBandwidth;
     }
-//    //get all bills regardless of the year
-//    public LinkedList<Bill> getBills() {
-//        return bills;
-//    }
-//
-//    public void setBills(LinkedList<Bill> bills) {
-//        this.bills = bills;
-//    }
-//    //add bills to the linkedlist
-//    public void addBill(Bill bill){
-//        bills.add(bill);
-//    }
-//    //filter bills by year
-//    public LinkedList<Bill> getBillByYear(int targetYear) {
-//        LinkedList<Bill> filteredBillsByYear = new LinkedList<>();
-//
-//        for (Bill bill: bills){
-//            if(bill.getYear() == targetYear){
-//                filteredBillsByYear.add(bill);
-//            }
-//        }
-//
-//        return filteredBillsByYear;
-//    }
+    // //get all bills regardless of the year
+    // public LinkedList<Bill> getBills() {
+    // return bills;
+    // }
+    //
+    // public void setBills(LinkedList<Bill> bills) {
+    // this.bills = bills;
+    // }
+    // //add bills to the linkedlist
+    // public void addBill(Bill bill){
+    // bills.add(bill);
+    // }
+    // //filter bills by year
+    // public LinkedList<Bill> getBillByYear(int targetYear) {
+    // LinkedList<Bill> filteredBillsByYear = new LinkedList<>();
+    //
+    // for (Bill bill: bills){
+    // if(bill.getYear() == targetYear){
+    // filteredBillsByYear.add(bill);
+    // }
+    // }
+    //
+    // return filteredBillsByYear;
+    // }
 
     public void displayInfo(String subscriptionType) {
         System.out.println("\n================================================================================");
@@ -91,15 +90,16 @@ public class Subscription {
             System.out.println("  - An additional 1% of the outstanding bill is added to the next billing period");
             System.out.println("  - Account termination requests will only be processed during the final month");
             System.out.println("    of the subscription term. Upon notice of cancellation, all accrued fees,");
-            System.out.println("    unbilled charges, and outstanding balances shall become immediately due and payable");
+            System.out
+                    .println("    unbilled charges, and outstanding balances shall become immediately due and payable");
         }
 
         System.out.println("================================================================================\n");
     }
-    
+
     public void displayInfo() {
         System.out.println("Subscription Name: " + this.getSubscriptionName());
         System.out.println("Network Bandwidth: " + this.getNetworkBandwidth());
-//        System.out.println("Bills: " + bills);
+        // System.out.println("Bills: " + bills);
     }
 }

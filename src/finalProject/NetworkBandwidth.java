@@ -1,7 +1,7 @@
 package finalProject;
 
 public enum NetworkBandwidth {
-	MBPS_500(1999, "500Mbps - Deluxe? haha"),
+	MBPS_500(1999, "500Mbps - Deluxe"),
 	MBPS_300(1499, "300Mbps - Gamer"),
 	MBPS_100(1299, "100Mbps - Household"),
 	MBPS_50(1199, "50Mbps - Turtle"),
