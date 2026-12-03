@@ -16,7 +16,7 @@ public class Main {
 		while (running) {
 			try {
 				displayMenu();
-				switch (readInt("Select an option: ", 1, 5)) {
+				switch (readInt("Select an option: ", 0, 5)) {
 					case 1 -> manageUsers();
 					case 2 -> showBillingMenu();
 					case 3 -> showPlans();
