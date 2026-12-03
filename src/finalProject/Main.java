@@ -25,7 +25,6 @@ public class Main {
 				case 0 -> running = false;
 				default -> System.out.println("Invalid choice, try again!");
 				}
-
 			} catch (Exception e) {
 				System.out.println("Invalid input, try again!");
 			}
@@ -33,7 +32,7 @@ public class Main {
 	}
 
 	public static void displayMenu() {
-		System.out.println("\n=-=-=-=-=- Main Menu -=-=-=-=-=");
+		System.out.println("=-=-=-=-=- Main Menu -=-=-=-=-=");
 		System.out.println("1. User Management");
 		System.out.println("2. Billing Options");
 		System.out.println("3. View Plans and Rate");
@@ -44,27 +43,30 @@ public class Main {
 
 	// =========================== user management ===========================
 	public static void manageUsers() {
-		System.out.println("\n=== User Management ===");
-		System.out.println("1. Add new user and subscription");
-		System.out.println("2. List users");
-		System.out.println("3. Fetch user info");
-		System.out.println("4. Show user subscription");
-		System.out.println("5. Delete existing user");
-		System.out.println("0. Back to main menu");
+		while (true) {
+			System.out.println("\n=== User Management ===");
+			System.out.println("1. Add new user and subscription");
+			System.out.println("2. List users");
+			System.out.println("3. Fetch user info");
+			System.out.println("4. Show user subscription");
+			System.out.println("5. Delete existing user");
+			System.out.println("0. Back to main menu");
 
-		switch (readInt("Select choice: ", 0, 5)) {
-		case 1 -> createUser();
-		case 2 -> displayUsers();
-		case 3 -> displayUserDetails();
-		case 4 -> displayUserSubscription();
-		case 5 -> deleteUser();
-		case 0 -> { }
-		default -> System.out.println("Invalid choice, try again!");
+			switch (readInt("Select choice: ", 0, 5)) {
+			case 1 -> createUser();
+			case 2 -> displayUsers();
+			case 3 -> displayUserDetails();
+			case 4 -> displayUserSubscription();
+			case 5 -> deleteUser();
+			case 0 -> { 
+				return; 
+			}
+			}
 		}
 	}
 
 	public static void createUser() {
-		System.out.println("");
+		System.out.println();
 		System.out.println("Add new user:");
 
 		System.out.println("1. Premium");
@@ -84,7 +86,7 @@ public class Main {
 		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
 
-		int bandwidth = readInt("Select plan: ", 1, 10);
+		int bandwidth = readInt("Select plan: ", 1, 5);
 
 		NetworkBandwidth bandwidthChoice = NetworkBandwidth.values()[bandwidth - 1];
 
@@ -98,10 +100,7 @@ public class Main {
 				subscription));
 		case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
 				subscription));
-		default -> System.out.println("Invalid choice, try again.");
 		}
-
-
 
 		System.out.println("\nSuccessfully added: ");
 		printField("Name", firstName + " " + lastName);
@@ -110,17 +109,17 @@ public class Main {
 		subscription.displayInfo();
 
 		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
-		System.out.print("\nPress enter to return to main menu...");
+		System.out.print("Press enter to return to main menu...");
 		input.nextLine();
 	}
 
 	public static void displayUsers() {
-
+		System.out.println();
 		if (users.isEmpty()) {
 			System.out.println("User is empty, please add a user.");
-			manageUsers();
+			return;
 		} else {
-			System.out.println("\n=-=-= Users List =-=-=");
+			System.out.println("=-=-= Users List =-=-=");
 
 			int counter = 1;
 
@@ -130,14 +129,11 @@ public class Main {
 			}
 			System.out.println("Press enter to return to the menu.");
 			input.nextLine();
-			manageUsers();
 		}
 	}
 
 	public static void displayUserDetails() {
-		input.nextLine();
-		System.out.print("Enter User ID or last name (type cancel to return): ");
-		String searchUser = input.nextLine();
+		String searchUser = readLine("Enter User ID or last name (type cancel to return): ");
 
 		if (searchUser.equalsIgnoreCase("cancel")) {
 			return;
@@ -149,15 +145,13 @@ public class Main {
 				}
 			}
 
-			System.out.println("");
+			System.out.println();
 			System.out.println("User not found.");
 		}
 	}
 
 	public static void displayUserSubscription() {
-		input.nextLine();
-		System.out.print("Enter User ID (type cancel to return): ");
-		String userID = input.nextLine();
+		String userID = readLine("Enter User ID (type cancel to return): ");
 
 		if (userID.equalsIgnoreCase("cancel")) {
 			return;
@@ -177,9 +171,8 @@ public class Main {
 	}
 
 	public static void deleteUser() {
-		input.nextLine();
-		System.out.println("Enter User ID to delete (type cancel to return):");
-		String userID = input.nextLine();
+		System.out.println();
+		String userID = readLine("Enter User ID or Last Name to delete (type cancel to return): ");
 
 		if (userID.equalsIgnoreCase("cancel")) {
 			return;
@@ -190,37 +183,35 @@ public class Main {
 		while (iterator.hasNext()) {
 			User user = iterator.next();
 
-			if (user.getUserID().equalsIgnoreCase(userID)) {
-				System.out.print("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
+			if (user.getUserID().equalsIgnoreCase(userID) || user.getLastName().equalsIgnoreCase(userID)) {
+				boolean confirm = readYesNo("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
 						+ "? (Y/N): ");
-				String confirm = input.nextLine();
 
-				if (confirm.equalsIgnoreCase("Y")) {
+				if (confirm) {
 					iterator.remove();
 					System.out.println("User successfully deleted.");
-				} else {
-					System.out.println("Deletion cancelled.");
-				}
+					return;
+				} 
 
-				return;
 			}
 		}
-
 		System.out.println("User not found.");
 	}
 
 	// =========================== billing options ===========================
 	private static void showBillingMenu() {
-		System.out.println("\n=== Billing Options ===");
-		System.out.println("1. Generate new bill");
-		System.out.println("2. Display bills for a user");
-		System.out.println("0. Back");
-		System.out.print("Select choice: ");
+		while (true) {
+			System.out.println("\n=== Billing Options ===");
+			System.out.println("1. Generate new bill");
+			System.out.println("2. Display bills for a user");
+			System.out.println("0. Back");
+			System.out.print("Select choice: ");
 
-		switch (input.nextInt()) {
-		case 1 -> generateBill();
-		case 2 -> displayUserBills();
-		default -> { }
+			switch (input.nextInt()) {
+			case 1 -> generateBill();
+			case 2 -> displayUserBills();
+			case 3 -> displayBillsByDate();
+			}
 		}
 	}
 
@@ -242,7 +233,7 @@ public class Main {
 			return;
 		}
 
-		System.out.println("\n=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
+		System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
 		displayDiscounts();
 		System.out.println("\nSelect discount:");
 
@@ -269,7 +260,7 @@ public class Main {
 		// change bill constructor
 		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
 		selectedUser.addBill(bill);
-		System.out.println("Added bill.");
+		System.out.println("Added bill");
 		bill.displayInfo();
 	}
 
@@ -282,8 +273,7 @@ public class Main {
 		for (User user : users) {
 			if (user.getLastName().equalsIgnoreCase(searchUser) || user.getUserID().equalsIgnoreCase(searchUser)) {
 				found = true;
-				System.out.println("\n----- Bill Information -----");
-				System.out.println("");
+				System.out.println(user.getUserID() + " | " + user.getFullName());
 
 				if (user.getAddress().isEmpty()) {
 					System.out.println("No bills found for this user.");
@@ -297,6 +287,7 @@ public class Main {
 				System.out.println("User not found.");
 			}
 		}
+		System.out.println("User not found.");
 		getUserResponse();
 	}
 
@@ -486,7 +477,7 @@ public class Main {
 
 	public static boolean getUserResponse() {
 		while (true) {
-			System.out.print("\nDo you wish to search another user? (Y/N): ");
+			System.out.print("\nDo you wish to search another user? (Y/N) ");
 			String response = input.nextLine().trim();
 
 			if (response.equalsIgnoreCase("Y")) {
@@ -507,20 +498,25 @@ public class Main {
 		return prefix + generatedID;
 	}
 
-	/*
-	 * This linearSearch method can be utilized for any methods that require searching.
-	 */
-	public static <T> T linearSearch(LinkedList<T> list, String query) {
-		for (T item : list) {
-			if (item.toString().equalsIgnoreCase(query)) {
-				return item;
+	public static User linearSearch(LinkedList<User> list, String query) {
+
+		for (User user : list) {
+
+			if (user.getUserID().equalsIgnoreCase(query) ||
+					user.getLastName().equalsIgnoreCase(query)) {
+
+				return user;
+
 			}
+
 		}
+
 		return null;
 	}
 
 	public static void displayPlans() {
 		int i = 1;
+		
 		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
 			System.out.println(i + ". " + bandwidth);
 			i++;
@@ -529,6 +525,7 @@ public class Main {
 
 	public static void displayDiscounts() {
 		int i = 1;
+		
 		for (Discount discount : Discount.values()) {
 			System.out.println(i + ". " + discount);
 			i++;
@@ -548,13 +545,17 @@ public class Main {
 	}
 
 	public static int readInt(String prompt, int min, int max) {
+		
 		while (true) {
 			String line = readLine(prompt);
+			
 			if (line.isEmpty()) {
 				continue;
 			}
+			
 			try {
 				int value = Integer.parseInt(line);
+				
 				if (value < min || value > max) {
 					System.out.println("Please enter a number between " + min + " and " + max + ".");
 				} else {
@@ -600,7 +601,7 @@ public class Main {
 			System.out.println("Invalid input. Please enter Y or N!");
 		}
 	}
-	
+
 	public static void printField(String label, String value) {
 		System.out.printf("%-20s: %s%n", label, value);
 	}
