@@ -272,7 +272,7 @@ public class Main {
 		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
 		selectedUser.addBill(bill);
 		System.out.println("Added bill");
-		selectedUser.displayInfo();
+		bill.displayInfo();
 	}
 
 	public static void displayUserBills() {
