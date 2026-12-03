@@ -129,7 +129,7 @@ public class Bill {
 	}
 
 	public double calculateChange(){
-		return calculateTotalBill() - this.getAmountPaid();
+		return this.getAmountPaid() - calculateTotalBill();
 	}
 
 	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
@@ -162,17 +162,17 @@ public class Bill {
 
 	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		System.out.println("Bill ID: " + this.billId);
-		System.out.println("Discount Type: " + this.discount.getDescription());
-		System.out.println("Discount Rate: " + this.discount.getDiscountRate());
-		System.out.printf("Net Total Bill: Php %.2f%n", this.calculateTotalBill());
-		System.out.printf("Amount Paid: Php %.2f%n", this.amountPaid);
-		System.out.printf("Change: Php %.2f%n" , this.calculateChange());
-		System.out.printf("Outstanding Balance: Php %.2f%n", this.calculateOutstandingBalance());
-		System.out.println("Status: " + (this.isPaid ? "PAID" : "UNPAID"));
+		System.out.println("\n=-=-=-=-= Bill Information =-=-=-=-=");
+		Main.printField("Bill ID", billId);
+		Main.printField("Discount Type", discount.getDescription());
+		Main.printField("Discount Rate", String.valueOf(discount.getDiscountRate()));
+		Main.printField("Net Total Bill", String.format("Php %.2f", this.calculateTotalBill()));
+		Main.printField("Amount Paid", String.format("Php %.2f", this.amountPaid));
+		Main.printField("Change", String.format("Php %.2f" , this.calculateChange()));
+		Main.printField("Outstanding Balance", String.format("Php %.2f", this.outstandingBalance));
+		Main.printField("Status", isPaid ? "PAID" : "UNPAID");
 		if (this.datePaid != null) {
-			System.out.println("Date Paid: " + this.datePaid.format(formatter));
+			Main.printField("Date Paid", datePaid.format(formatter));
 		}
 	}
 }
-
