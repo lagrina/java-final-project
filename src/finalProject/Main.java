@@ -439,7 +439,7 @@ public class Main {
 		}
 
 		// Display the annual total
-		annualRevenue.displayInfo();
+		annualRevenue.displayAnnualServiceRevenue();
 
 		System.out.print("Would you like to view a specific month's revenue? (Y/N): ");
 		String answer = input.next();
