@@ -418,7 +418,6 @@ public class Main {
 
 		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
-		input.nextLine();
 	}
 
 	// =========================== SHOW ANNUAL REVENUE ============================
