@@ -109,7 +109,7 @@ public class Main {
 		subscription.displayInfo();
 
 		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
-		System.out.print("Press enter to return to main menu...");
+		System.out.print("Press enter to return to user menu...");
 		input.nextLine();
 	}
 
