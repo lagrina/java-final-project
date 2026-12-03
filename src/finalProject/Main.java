@@ -167,6 +167,7 @@ public static void printField(String label, String value) {
 				}
 			}
 
+			System.out.println("");
 			System.out.println("User not found.");
 		}
 	}
