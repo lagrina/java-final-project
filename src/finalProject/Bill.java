@@ -159,14 +159,12 @@ public class Bill {
 	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		System.out.println("Bill ID: " + this.billId);
-		System.out.println("Customer: " + user.getFullName() + " (" + user.getUserID() + ")");
 		System.out.println("Discount Type: " + this.discount.getDescription());
 		System.out.println("Discount Rate: " + this.discount.getDiscountRate());
-		System.out.printf("Net Total Bill: Php %.2f%n", this.calculateAdditionalFee());
+		System.out.printf("Net Total Bill: Php %.2f%n", this.calculateTotalBill());
 		System.out.printf("Amount Paid: Php %.2f%n", this.amountPaid);
 		System.out.printf("Outstanding Balance: Php %.2f%n", this.outstandingBalance);
 		System.out.println("Status: " + (this.isPaid ? "PAID" : "UNPAID"));
-		System.out.println("Due Date: " + this.dueDate.format(formatter));
 		if (this.datePaid != null) {
 			System.out.println("Date Paid: " + this.datePaid.format(formatter));
 		}
