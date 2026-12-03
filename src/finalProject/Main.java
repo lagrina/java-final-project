@@ -543,7 +543,7 @@ public class Main {
 		try {
 			return input.nextLine().trim();
 		} catch (NoSuchElementException e) {
-			System.out.println("\nInput closed. Exiting.");
+			System.out.println("\nInput closed!");
 			System.exit(0);
 			return "";
 		}
