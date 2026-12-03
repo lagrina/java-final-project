@@ -19,9 +19,9 @@ public class Main {
 				switch (readInt("Select an option: ", 1, 5)) {
 				case 1 -> manageUsers(); // FINISHED
 				case 2 -> showBillingMenu(); // IN PROGRESS
-				case 3 -> showPlans(); // for checking
+				case 3 -> showPlans(); // NOT STARTED
 				case 4 -> showSubscription(); // started; free for recheck
-				case 5 -> showAnnualRevenue(); // NOT STARTED
+				case 5 -> showAnnualRevenue(); // Finished
 				case 0 -> running = false;
 				default -> System.out.println("Invalid choice, try again!");
 				}
@@ -37,7 +37,7 @@ public class Main {
 		System.out.println();
 		System.out.println("1. User Management");
 		System.out.println("2. Billing Options");
-		System.out.println("3. View plans and rate");
+		System.out.println("3. View Plans and Rate");
 		System.out.println("4. View User Subscription and Benefits");
 		System.out.println("5. View Annual Service Revenue");
 		System.out.println("0. Exit");
