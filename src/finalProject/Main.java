@@ -49,18 +49,26 @@ public class Main {
 			System.out.println("\n=== User Management ===");
 			System.out.println("1. Add new user and subscription");
 			System.out.println("2. List users");
-			System.out.println("3. Fetch user info");
-			System.out.println("4. Show user subscription");
-			System.out.println("5. Delete existing user");
-			System.out.println("0. Back to main menu");
+        	System.out.println("3. View user directory");
+        	System.out.println("4. Fetch user info");
+        	System.out.println("5. Show user subscription");
+        	System.out.println("6. Delete existing user");
+        	System.out.println("0. Back to main menu");
 
-			switch (readInt("Select choice: ", 0, 5)) {
-			case 1 -> createUser();
-			case 2 -> displayUsers();
-			case 3 -> displayUserDetails();
-			case 4 -> displayUserSubscription();
-			case 5 -> deleteUser();
-			case 0 -> { 
+			switch (readInt("Select choice: ", 0, 6)) {
+            case 1 ->
+                createUser();
+            case 2 ->
+                displayUsers();
+            case 3 ->
+                displayUserDirectory();
+            case 4 ->
+                displayUserDetails();
+            case 5 ->
+                displayUserSubscription();
+            case 6 ->
+                deleteUser();
+            case 0 -> { 
 				return; 
 			}
 			}
@@ -132,6 +140,90 @@ public class Main {
 			input.nextLine();
 		}
 	}
+
+	    public static void displayUserDirectory() {
+
+        if (users.isEmpty()) {
+            System.out.println("\nNo registered users found.");
+            return;
+        }
+
+        System.out.println("\n=-=-= User Directory: Registration Order =-=-=");
+        displayDirectoryEntries(users, false);
+
+        System.out.println("\n=-=-= Arrange User Directory =-=-=");
+        System.out.println("1. By Last Name");
+        System.out.println("2. By Account Type");
+        System.out.println("0. Return");
+        System.out.print("Enter choice: ");
+
+        int choice = input.nextInt();
+        input.nextLine();
+
+        if (choice == 0) {
+            return;
+        }
+
+        LinkedList<User> arrangedUsers = new LinkedList<>(users);
+
+        if (choice == 1) {
+
+            arrangedUsers.sort(
+                    Comparator.comparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+                            .thenComparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER)
+            );
+
+            System.out.println("\n=-=-= User Directory: Alphabetical Order =-=-=");
+            displayDirectoryEntries(arrangedUsers, true);
+
+        } else if (choice == 2) {
+
+            arrangedUsers.sort(
+                    Comparator.<User>comparingInt(user
+                            -> user.getUserType().equalsIgnoreCase("Premium") ? 0 : 1
+                    ).thenComparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+            );
+
+            System.out.println("\n=-=-= User Directory: Account Type =-=-=");
+            displayDirectoryEntries(arrangedUsers, false);
+
+        } else {
+            System.out.println("Invalid choice.");
+        }
+
+        System.out.println("\nPress enter to return to main menu...");
+        input.nextLine();
+    }
+
+	//display user directory
+    public static void displayDirectoryEntries(LinkedList<User> directory, boolean lastNameFirst) {
+
+        System.out.printf("%-5s %-15s %-30s %-15s%n",
+                "No.", "User ID", "Name", "Account Type");
+
+        System.out.println("-----------------------------------------------------------------------");
+
+        int counter = 1;
+
+        for (User user : directory) {
+
+            String name;
+
+            if (lastNameFirst) {
+                name = user.getLastName() + ", " + user.getFirstName();
+            } else {
+                name = user.getFullName();
+            }
+
+            System.out.printf("%-5d %-15s %-30s %-15s%n",
+                    counter,
+                    user.getUserID(),
+                    name,
+                    user.getUserType());
+
+            counter++;
+        }
+    }
 
 	public static void displayUserDetails() {
 		String searchUser = readLine("Enter User ID or last name (type cancel to return): ");
