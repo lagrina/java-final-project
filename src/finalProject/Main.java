@@ -19,7 +19,7 @@ public class Main {
 				switch (readInt("Select an option: ", 1, 5)) {
 				case 1 -> manageUsers(); // FINISHED
 				case 2 -> showBillingMenu(); // IN PROGRESS
-				case 3 -> showPlans(); // NOT STARTED
+				case 3 -> showPlans(); // for checking
 				case 4 -> showSubscription(); // started; free for recheck
 				case 5 -> showAnnualRevenue(); // NOT STARTED
 				case 0 -> running = false;
@@ -377,13 +377,17 @@ public class Main {
 
 	// =========================== SHOW PLANS ============================
 	public static void showPlans() {
+		System.out.println("\n=-=-= Plans and Rate =-=-=");
 		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
 			System.out.println(
 					bandwidth.name() + " - " +
 							bandwidth.getDescription() + " - ₱" +
 							bandwidth.getNetworkRate());
 		}
+				System.out.print("\nPress enter to return to main menu...");
+		input.nextLine();
 	}
+
 
 	// ============ show subscription ==============
 	public static void showSubscription() {
