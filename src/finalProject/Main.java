@@ -25,7 +25,6 @@ public class Main {
 				case 0 -> running = false;
 				default -> System.out.println("Invalid choice, try again!");
 				}
-
 			} catch (Exception e) {
 				System.out.println("Invalid input, try again!");
 			}
@@ -44,27 +43,30 @@ public class Main {
 
 	// =========================== user management ===========================
 	public static void manageUsers() {
-		System.out.println("\n=== User Management ===");
-		System.out.println("1. Add new user and subscription");
-		System.out.println("2. List users");
-		System.out.println("3. Fetch user info");
-		System.out.println("4. Show user subscription");
-		System.out.println("5. Delete existing user");
-		System.out.println("0. Back to main menu");
+		while (true) {
+			System.out.println("\n=== User Management ===");
+			System.out.println("1. Add new user and subscription");
+			System.out.println("2. List users");
+			System.out.println("3. Fetch user info");
+			System.out.println("4. Show user subscription");
+			System.out.println("5. Delete existing user");
+			System.out.println("0. Back to main menu");
 
-		switch (readInt("Select choice: ", 0, 5)) {
-		case 1 -> createUser();
-		case 2 -> displayUsers();
-		case 3 -> displayUserDetails();
-		case 4 -> displayUserSubscription();
-		case 5 -> deleteUser();
-		case 0 -> { }
-		default -> System.out.println("Invalid choice, try again!");
+			switch (readInt("Select choice: ", 0, 5)) {
+			case 1 -> createUser();
+			case 2 -> displayUsers();
+			case 3 -> displayUserDetails();
+			case 4 -> displayUserSubscription();
+			case 5 -> deleteUser();
+			case 0 -> { 
+				return; 
+			}
+			}
 		}
 	}
 
 	public static void createUser() {
-		System.out.println("");
+		System.out.println();
 		System.out.println("Add new user:");
 
 		System.out.println("1. Premium");
@@ -84,7 +86,7 @@ public class Main {
 		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
 
-		int bandwidth = readInt("Select plan: ", 1, 10);
+		int bandwidth = readInt("Select plan: ", 1, 5);
 
 		NetworkBandwidth bandwidthChoice = NetworkBandwidth.values()[bandwidth - 1];
 
@@ -98,10 +100,7 @@ public class Main {
 				subscription));
 		case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
 				subscription));
-		default -> System.out.println("Invalid choice, try again.");
 		}
-
-
 
 		System.out.println("\nSuccessfully added: ");
 		printField("Name", firstName + " " + lastName);
@@ -115,10 +114,10 @@ public class Main {
 	}
 
 	public static void displayUsers() {
-
+		System.out.println();
 		if (users.isEmpty()) {
 			System.out.println("User is empty, please add a user.");
-			manageUsers();
+			return;
 		} else {
 			System.out.println("=-=-= Users List =-=-=");
 
@@ -130,15 +129,11 @@ public class Main {
 			}
 			System.out.println("Press enter to return to the menu.");
 			input.nextLine();
-			input.nextLine();
-			manageUsers();
 		}
 	}
 
 	public static void displayUserDetails() {
-		input.nextLine();
-		System.out.print("Enter User ID or last name (type cancel to return): ");
-		String searchUser = input.nextLine();
+		String searchUser = readLine("Enter User ID or last name (type cancel to return): ");
 
 		if (searchUser.equalsIgnoreCase("cancel")) {
 			return;
@@ -150,15 +145,13 @@ public class Main {
 				}
 			}
 
-			System.out.println("");
+			System.out.println();
 			System.out.println("User not found.");
 		}
 	}
 
 	public static void displayUserSubscription() {
-		input.nextLine();
-		System.out.print("Enter User ID (type cancel to return): ");
-		String userID = input.nextLine();
+		String userID = readLine("Enter User ID (type cancel to return): ");
 
 		if (userID.equalsIgnoreCase("cancel")) {
 			return;
@@ -178,9 +171,8 @@ public class Main {
 	}
 
 	public static void deleteUser() {
-		input.nextLine();
-		System.out.println("Enter User ID to delete (type cancel to return):");
-		String userID = input.nextLine();
+		System.out.println();
+		String userID = readLine("Enter User ID to delete (type cancel to return): ");
 
 		if (userID.equalsIgnoreCase("cancel")) {
 			return;
@@ -192,17 +184,13 @@ public class Main {
 			User user = iterator.next();
 
 			if (user.getUserID().equalsIgnoreCase(userID)) {
-				System.out.print("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
+				boolean confirm = readYesNo("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
 						+ "? (Y/N): ");
-				String confirm = input.nextLine();
 
-				if (confirm.equalsIgnoreCase("Y")) {
+				if (confirm) {
 					iterator.remove();
 					System.out.println("User successfully deleted.");
-				} else {
-					System.out.println("Deletion cancelled.");
-				}
-
+				} 
 				return;
 			}
 		}
@@ -602,7 +590,7 @@ public class Main {
 			System.out.println("Invalid input. Please enter Y or N!");
 		}
 	}
-	
+
 	public static void printField(String label, String value) {
 		System.out.printf("%-20s: %s%n", label, value);
 	}
