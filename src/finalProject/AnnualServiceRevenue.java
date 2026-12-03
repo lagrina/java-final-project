@@ -76,7 +76,7 @@ public class AnnualServiceRevenue {
 	}
 
 	// Display the annual revenue summary
-	public void displayInfo() {
+    public void displayAnnualServiceRevenue() {
 		System.out.println("\n=== Annual Service Revenue ===");
 		System.out.println("Revenue ID: " + revenueId);
 		System.out.println("Year: " + targetYear);
