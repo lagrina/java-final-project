@@ -172,7 +172,7 @@ public class Main {
 
 	public static void deleteUser() {
 		System.out.println();
-		String userID = readLine("Enter User ID to delete (type cancel to return): ");
+		String userID = readLine("Enter User ID or Last Name to delete (type cancel to return): ");
 
 		if (userID.equalsIgnoreCase("cancel")) {
 			return;
@@ -183,34 +183,35 @@ public class Main {
 		while (iterator.hasNext()) {
 			User user = iterator.next();
 
-			if (user.getUserID().equalsIgnoreCase(userID)) {
+			if (user.getUserID().equalsIgnoreCase(userID) || user.getLastName().equalsIgnoreCase(userID)) {
 				boolean confirm = readYesNo("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
 						+ "? (Y/N): ");
 
 				if (confirm) {
 					iterator.remove();
 					System.out.println("User successfully deleted.");
+					return;
 				} 
-				return;
+
 			}
 		}
-
 		System.out.println("User not found.");
 	}
 
 	// =========================== billing options ===========================
 	private static void showBillingMenu() {
-		System.out.println("\n=== Billing Options ===");
-		System.out.println("1. Generate new bill");
-		System.out.println("2. Display bills for a user");
-		System.out.println("0. Back");
-		System.out.print("Select choice: ");
+		while (true) {
+			System.out.println("\n=== Billing Options ===");
+			System.out.println("1. Generate new bill");
+			System.out.println("2. Display bills for a user");
+			System.out.println("0. Back");
+			System.out.print("Select choice: ");
 
-		switch (input.nextInt()) {
-		case 1 -> generateBill();
-		case 2 -> displayUserBills();
-		case 3 -> displayBillsByDate();
-		default -> { }
+			switch (input.nextInt()) {
+			case 1 -> generateBill();
+			case 2 -> displayUserBills();
+			case 3 -> displayBillsByDate();
+			}
 		}
 	}
 
