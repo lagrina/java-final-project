@@ -428,49 +428,86 @@ public static void printField(String label, String value) {
 		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
 	}
-
-    // =========================== SHOW ANNUAL REVENUE ============================
+// =========================== SHOW ANNUAL REVENUE ============================
     public static void showAnnualRevenue() {
-        int year = readInt("Input desired year to view the revenue: ", Integer.MIN_VALUE, Integer.MAX_VALUE);
+        String[] months = {
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        };
 
-        // Create the annual revenue object
-        AnnualServiceRevenue annualRevenue = new AnnualServiceRevenue(year);
+        while (true) {
+            System.out.println("\n=== Annual Service Revenue ===");
+            System.out.println("1. View revenue by year");
+            System.out.println("0. Return to main menu");
 
-        // Check every user's bills
-        for (User user : users) {
-            for (Bill bill : user.getBills()) {
-                annualRevenue.addBill(bill);
-            }
-        }
+            int choice = readInt("Select an option: ", 0, 1);
 
-        // Display the annual total
-        annualRevenue.displayAnnualServiceRevenue();
-
-        String answer = readLine("Would you like to view a specific month's revenue? (Y/N): ");
-
-        if (answer.equalsIgnoreCase("Y")) {
-            String[] monthNames = {"January", "February", "March", "April", "May", "June", "July", "August",
-                "September", "October", "November", "December"};
-
-            System.out.println("Select a month:");
-            for (int i = 0; i < monthNames.length; i++) {
-                System.out.println((i + 1) + ". " + monthNames[i]);
-            }
-
-            int month = readInt("Enter month number: ", Integer.MIN_VALUE, Integer.MAX_VALUE);
-
-            if (month >= 1 && month <= 12) {
-                double monthlyRevenue = annualRevenue.calculateMonthlyRevenue(month);
-
-                System.out.printf("Revenue for %s %d: PHP %.2f%n", monthNames[month - 1], year, monthlyRevenue);
+            if (choice == 0) {
+                return;
             } else {
-                System.out.println("Invalid month.");
+                LinkedList<Integer> availableYears = new LinkedList<>();
+
+                for (User user : users) {
+                    for (Bill bill : user.getBills()) {
+                        if (bill.getDatePaid() != null) {
+                            int billYear = bill.getDatePaid().getYear();
+
+                            if (!availableYears.contains(billYear)) {
+                                availableYears.add(billYear);
+                            }
+                        }
+                    }
+                }
+
+                if (availableYears.isEmpty()) {
+                    System.out.println("No revenue records found.");
+                } else {
+                    System.out.println("\n=-=-=- Available years: -=-=-=");
+                    System.out.println(availableYears);
+                    int year = readInt("\nEnter a year from the list: ", 1, 9999);
+
+                    if (availableYears.contains(year)) {
+                        String revenueID = generateID("ASR");
+                        AnnualServiceRevenue revenue
+                                = new AnnualServiceRevenue(year);
+                        revenue.setRevenueId(revenueID);
+
+                        for (User user : users) {
+                            for (Bill bill : user.getBills()) {
+                                revenue.addBill(bill);
+                            }
+                        }
+
+                        System.out.println("\nRevenue ID: " + revenueID);
+                        System.out.println("Year: " + year);
+                        System.out.printf("Annual revenue: PHP %.2f%n",
+                                revenue.calculateTotalRevenue());
+
+                        System.out.print(
+                                "View a specific month's revenue? (Y/N): "
+                        );
+                        String answer = input.nextLine().trim();
+
+                        if (answer.equalsIgnoreCase("Y")) {
+                            for (int i = 0; i < months.length; i++) {
+                                System.out.println((i + 1) + ". " + months[i]);
+                            }
+
+                            int month = readInt("\nEnter a month: ", 1, 12);
+                            System.out.printf("%s revenue: PHP %.2f%n",
+                                    months[month - 1],
+                                    revenue.calculateMonthlyRevenue(month));
+                        } else if (!answer.equalsIgnoreCase("N")) {
+                            System.out.println("Please enter Y or N.");
+                        }
+                    } else {
+                        System.out.println("\nNo revenue records found for " + year + ".");
+                    }
+                }
             }
-        } else {
-            System.out.println("Returning to the main menu.");
         }
     }
-
+	
     public static boolean getUserResponse() {
         while (true) {
             System.out.print("\nDo you wish to search another user? (Y/N) ");
