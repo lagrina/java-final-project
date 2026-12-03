@@ -40,7 +40,7 @@ public class Main {
     }
 
     public static void displayMenu() {
-        System.out.println("=-=-=-=-=- Main Menu -=-=-=-=-=");
+        System.out.println("\n=-=-=-=-=- Main Menu -=-=-=-=-=");
         System.out.println("1. User Management");
         System.out.println("2. Billing Options");
         System.out.println("3. View Plans and Rate");
