@@ -18,13 +18,13 @@ public class Main {
 				displayMenu();
 				System.out.print("Choose an option: ");
 				switch (input.nextInt()) {
-					case 1 -> manageUsers(); // FINISHED
-					case 2 -> showBillingMenu(); // IN PROGRESS
-					case 3 -> showPlans(); // NOT STARTED
-					case 4 -> showSubscription(); // started; free for recheck
-					case 5 -> showAnnualRevenue(); // NOT STARTED
-					case 0 -> running = false;
-					default -> System.out.println("Invalid choice, try again!");
+				case 1 -> manageUsers(); // FINISHED
+				case 2 -> showBillingMenu(); // IN PROGRESS
+				case 3 -> showPlans(); // NOT STARTED
+				case 4 -> showSubscription(); // started; free for recheck
+				case 5 -> showAnnualRevenue(); // NOT STARTED
+				case 0 -> running = false;
+				default -> System.out.println("Invalid choice, try again!");
 				}
 
 			} catch (Exception e) {
@@ -57,25 +57,25 @@ public class Main {
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
-			case 1:
-				createUser();
-				break;
-			case 2:
-				displayUsers();
-				break;
-			case 3:
-				displayUserDetails();
-				break;
-			case 4:
-				displayUserSubscription();
-				break;
-			case 5:
-				deleteUser();
-				break;
-			case 0:
-				return;
-			default:
-				System.out.println("Invalid choice, try again!");
+		case 1:
+			createUser();
+			break;
+		case 2:
+			displayUsers();
+			break;
+		case 3:
+			displayUserDetails();
+			break;
+		case 4:
+			displayUserSubscription();
+			break;
+		case 5:
+			deleteUser();
+			break;
+		case 0:
+			return;
+		default:
+			System.out.println("Invalid choice, try again!");
 		}
 	}
 
@@ -116,11 +116,11 @@ public class Main {
 		Subscription subscription = new Subscription(subscriptionID, bandwidthChoice);
 
 		switch (userType) {
-			case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-					subscription));
-			case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-					subscription));
-			default -> System.out.println("Invalid choice, try again.");
+		case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+				subscription));
+		case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+				subscription));
+		default -> System.out.println("Invalid choice, try again.");
 		}
 
 		System.out.println("\nSuccessfully added: ");
@@ -241,13 +241,13 @@ public class Main {
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
-			case 1 -> generateBill();
-			case 2 -> displayUserBills();
-			case 3 -> displayBillsByDate();
-			// case 4 ->
-			default ->
-				{
-				}
+		case 1 -> generateBill();
+		case 2 -> displayUserBills();
+		case 3 -> displayBillsByDate();
+		// case 4 ->
+		default ->
+		{
+		}
 		}
 	}
 
@@ -531,6 +531,56 @@ public class Main {
 		for (Discount discount : Discount.values()) {
 			System.out.println(i + ". " + discount);
 			i++;
+		}
+	}
+	// ================== Helper methods for user inputs ==============
+	
+	public static String readLine(String prompt) {
+		System.out.print(prompt);
+		try {
+			return input.nextLine().trim();
+		} catch (NoSuchElementException e) {
+			System.out.println("\nInput closed. Exiting.");
+			System.exit(0);
+			return "";
+		}
+	}
+
+	public static int readInt(String prompt, int min, int max) {
+		while (true) {
+			String line = readLine(prompt);
+			try {
+				int value = Integer.parseInt(line);
+				if (value < min || value > max) {
+					System.out.println("Please enter a number between " + min + " and " + max + ".");
+				} else {
+					return value;
+				}
+			} catch (NumberFormatException e) {
+				System.out.println("Invalid input. Please enter a whole number.");
+			}
+		}
+	}
+
+	public static double readDouble(String prompt) {
+		while (true) {
+			System.out.print(prompt);
+			try {
+				return Double.parseDouble(input.nextLine().trim());
+			} catch (NumberFormatException e) {
+				System.out.println("Please enter a valid amount.");
+			}
+		}
+	}
+
+	// FIELD MUST NOT BE EMPTY.
+	public static String readNonBlank(String prompt) {
+		while (true) {
+			String line = readLine(prompt);
+			if (!line.isEmpty()) {
+				return line;
+			}
+			System.out.println("This field cannot be empty.");
 		}
 	}
 }
