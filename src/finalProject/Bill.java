@@ -128,6 +128,10 @@ public class Bill {
 		return Math.max(0, remaining);
 	}
 
+	public double calculateChange(){
+		return calculateTotalBill() - this.getAmountPaid();
+	}
+
 	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
 	// it also identifies if the user's billing history from the previous month has been paid or not
 	public static LocalDate getDueDate(User user) {
@@ -156,23 +160,19 @@ public class Bill {
 		return hasPreviousMonthBill ? currentCutOff : previousCutOff;
 	}
 
-public void displayInfo() {
+	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		System.out.println("");
-		printField("Bill ID", this.billId);
-		printField("Discount Type", this.discount.getDescription());
-		printField("Discount Rate", String.valueOf(this.discount.getDiscountRate()));
-		printField("Net Total Bill", String.format("Php %.2f", this.calculateTotalBill()));
-		printField("Amount Paid", String.format("Php %.2f", this.amountPaid));
-		printField("Outstanding Balance", String.format("Php %.2f", this.outstandingBalance));
-		printField("Status", this.isPaid ? "PAID" : "UNPAID");
+		System.out.println("Bill ID: " + this.billId);
+		System.out.println("Discount Type: " + this.discount.getDescription());
+		System.out.println("Discount Rate: " + this.discount.getDiscountRate());
+		System.out.printf("Net Total Bill: Php %.2f%n", this.calculateTotalBill());
+		System.out.printf("Amount Paid: Php %.2f%n", this.amountPaid);
+		System.out.println("Change: Php %.2f%n" , this.calculateChange());
+		System.out.printf("Outstanding Balance: Php %.2f%n", this.outstandingBalance);
+		System.out.println("Status: " + (this.isPaid ? "PAID" : "UNPAID"));
 		if (this.datePaid != null) {
-			printField("Date Paid", this.datePaid.format(formatter));
+			System.out.println("Date Paid: " + this.datePaid.format(formatter));
 		}
-	}
-
-	public static void printField(String label, String value) {
-		System.out.printf("%-30s: %s%n", label, value);
 	}
 }
 
