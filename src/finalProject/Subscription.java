@@ -1,7 +1,5 @@
 package finalProject;
 
-//import java.util.LinkedList;
-
 public class Subscription {
     private String subscriptionName;
     private NetworkBandwidth networkBandwidth;
@@ -97,9 +95,12 @@ public class Subscription {
         System.out.println("================================================================================\n");
     }
 
+    public static void printField(String label, String value) {
+        System.out.printf("%-20s: %s%n", label, value);
+    }
+    
     public void displayInfo() {
-        System.out.println("Subscription Name: " + this.getSubscriptionName());
-        System.out.println("Network Bandwidth: " + this.getNetworkBandwidth());
-        // System.out.println("Bills: " + bills);
+         printField("Subscription Name", this.getSubscriptionName());
+         printField("Network Bandwidth", String.valueOf(this.getNetworkBandwidth()));
     }
 }
