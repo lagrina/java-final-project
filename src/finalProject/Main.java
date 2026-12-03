@@ -53,7 +53,6 @@ public class Main {
 		System.out.println("4. Show user subscription");
 		System.out.println("5. Delete existing user");
 		System.out.println("0. Back to main menu");
-		System.out.print("Select choice: ");
 
 		switch (readInt("Select choice: ", 0, 5)) {
 		case 1:
