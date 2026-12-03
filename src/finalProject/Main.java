@@ -498,20 +498,25 @@ public class Main {
 		return prefix + generatedID;
 	}
 
-	/*
-	 * This linearSearch method can be utilized for any methods that require searching.
-	 */
-	public static <T> T linearSearch(LinkedList<T> list, String query) {
-		for (T item : list) {
-			if (item.toString().equalsIgnoreCase(query)) {
-				return item;
+	public static User linearSearch(LinkedList<User> list, String query) {
+
+		for (User user : list) {
+
+			if (user.getUserID().equalsIgnoreCase(query) ||
+					user.getLastName().equalsIgnoreCase(query)) {
+
+				return user;
+
 			}
+
 		}
+
 		return null;
 	}
 
 	public static void displayPlans() {
 		int i = 1;
+		
 		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
 			System.out.println(i + ". " + bandwidth);
 			i++;
@@ -520,6 +525,7 @@ public class Main {
 
 	public static void displayDiscounts() {
 		int i = 1;
+		
 		for (Discount discount : Discount.values()) {
 			System.out.println(i + ". " + discount);
 			i++;
@@ -539,13 +545,17 @@ public class Main {
 	}
 
 	public static int readInt(String prompt, int min, int max) {
+		
 		while (true) {
 			String line = readLine(prompt);
+			
 			if (line.isEmpty()) {
 				continue;
 			}
+			
 			try {
 				int value = Integer.parseInt(line);
+				
 				if (value < min || value > max) {
 					System.out.println("Please enter a number between " + min + " and " + max + ".");
 				} else {
