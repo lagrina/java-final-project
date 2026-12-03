@@ -16,8 +16,7 @@ public class Main {
 		while (running) {
 			try {
 				displayMenu();
-				System.out.print("Choose an option: ");
-				switch (input.nextInt()) {
+				switch (readInt("Select an option: ", 1, 5)) {
 				case 1 -> manageUsers(); // FINISHED
 				case 2 -> showBillingMenu(); // IN PROGRESS
 				case 3 -> showPlans(); // NOT STARTED
@@ -56,7 +55,7 @@ public class Main {
 		System.out.println("0. Back to main menu");
 		System.out.print("Select choice: ");
 
-		switch (input.nextInt()) {
+		switch (readInt("Select choice: ", 0, 5)) {
 		case 1:
 			createUser();
 			break;
@@ -81,32 +80,26 @@ public class Main {
 
 	public static void createUser() {
 		clearDisplay();
-		input.nextLine();
 		System.out.println("Add user:");
 
 		System.out.println("1. Premium");
 		System.out.println("2. Regular");
-		System.out.print("Select user type: ");
-		int userType = input.nextInt();
+		int userType = readInt("Select user type: ", 1, 2);
 
-		input.nextLine();
 		System.out.println("\n=-=-= User Information =-=-=");
-		System.out.print("First name: ");
-		String firstName = input.nextLine();
+		
+		String firstName = readNonBlank("First name: ");
 
-		System.out.print("Last name: ");
-		String lastName = input.nextLine();
+		String lastName = readNonBlank("Last name: ");
 
-		System.out.print("Barangay: ");
-		String barangay = input.nextLine();
+		String barangay = readNonBlank("Barangay: ");
 
-		System.out.print("Town: ");
-		String town = input.nextLine();
+		String town = readNonBlank("Town: ");
 
 		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
-		System.out.print("Select plan: ");
-		int bandwidth = input.nextInt();
+		
+		int bandwidth = readInt("Select plan: ", 1, 10);
 
 		NetworkBandwidth bandwidthChoice = NetworkBandwidth.values()[bandwidth - 1];
 
@@ -130,7 +123,6 @@ public class Main {
 		subscription.displayInfo();
 
 		System.out.print("Press enter to return to main menu...");
-		input.nextLine();
 		input.nextLine();
 	}
 
@@ -581,6 +573,15 @@ public class Main {
 				return line;
 			}
 			System.out.println("This field cannot be empty.");
+		}
+	}
+	
+	public static boolean readYesNo(String prompt) {
+		while (true) {
+			String line = readLine(prompt);
+			if (line.equalsIgnoreCase("Y")) return true;
+			if (line.equalsIgnoreCase("N")) return false;
+			System.out.println("Invalid input. Please enter Y or N!");
 		}
 	}
 }
