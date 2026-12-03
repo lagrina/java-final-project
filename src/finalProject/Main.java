@@ -233,8 +233,6 @@ public static void printField(String label, String value) {
 		System.out.println("\n=== Billing Options ===");
 		System.out.println("1. Generate new bill");
 		System.out.println("2. Display bills for a user");
-		System.out.println("3. Display bills by year");
-		System.out.println("4. Mark a bill as paid"); // needs rephrasing
 		System.out.println("0. Back");
 		System.out.print("Select choice: ");
 
