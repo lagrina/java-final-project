@@ -1,6 +1,7 @@
 package finalProject;
 
 import java.util.LinkedList;
+import java.util.Queue;
 
 public abstract class User {
 
@@ -9,7 +10,7 @@ public abstract class User {
     private String userID;
     private String address;
     protected Subscription subscription;
-    private LinkedList<Bill> bills = new LinkedList<Bill>();
+    private Queue<Bill> bills = new LinkedList<>();
 
     public User(String firstName, String lastName, String userID, String address, Subscription subscription) {
         this.firstName = firstName;
@@ -59,16 +60,16 @@ public abstract class User {
         this.subscription = subscription;
     }
 
-    public LinkedList<Bill> getBills() {
+    public Queue<Bill> getBills() {
         return bills;
     }
 
-    public void setBills(LinkedList<Bill> bills) {
+    public void setBills(Queue<Bill> bills) {
         this.bills = bills;
     }
 
     public void addBill(Bill bill) {
-        bills.add(bill);
+        bills.offer(bill);
     }
 
     public int getTotalBills() {
