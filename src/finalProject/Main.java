@@ -53,7 +53,6 @@ public class Main {
 		System.out.println("4. Show user subscription");
 		System.out.println("5. Delete existing user");
 		System.out.println("0. Back to main menu");
-		System.out.print("Select choice: ");
 
 		switch (readInt("Select choice: ", 0, 5)) {
 			case 1:
@@ -424,7 +423,6 @@ public class Main {
 
 		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
-		input.nextLine();
 	}
 
 	// =========================== SHOW ANNUAL REVENUE ============================
@@ -444,7 +442,7 @@ public class Main {
 		}
 
 		// Display the annual total
-		annualRevenue.displayInfo();
+		annualRevenue.displayAnnualServiceRevenue();
 
 		System.out.print("Would you like to view a specific month's revenue? (Y/N): ");
 		String answer = input.next();
