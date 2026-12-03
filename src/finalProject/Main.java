@@ -121,9 +121,9 @@ public static void printField(String label, String value) {
 
 		
 		System.out.println("\nSuccessfully added: ");
-		printField("Name: " + firstName + " " + lastName);
-		printField("User ID: " + userID);
-		printField("Address: " + barangay + ", " + town + ", " + PROVINCE);
+		printField("Name", firstName + " " + lastName);
+		printField("User ID", userID);
+		printField("Address", barangay + ", " + town + ", " + PROVINCE);
 		subscription.displayInfo();
 
 		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
