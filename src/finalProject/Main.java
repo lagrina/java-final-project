@@ -363,14 +363,14 @@ public class Main {
 
 	public static LocalDate getFormattedDatePaid() {
 		DateTimeFormatter inputDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		String userInput = input.nextLine().trim();
 
 		while (true) {
-			String userInput = input.nextLine().trim();
-
 			try {
 				return LocalDate.parse(userInput, inputDate);
 			} catch (Exception e) {
-				System.out.println("Invalid date format.");
+				System.out.println("Invalid date format. Please enter date using dd/MM/yyyy format.");
+				userInput = readLine("Date Paid: ");
 			}
 		}
 	}
