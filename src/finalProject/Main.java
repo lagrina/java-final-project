@@ -17,24 +17,22 @@ public class Main {
 			try {
 				displayMenu();
 				switch (readInt("Select an option: ", 0, 5)) {
-					case 1 -> manageUsers();
-					case 2 -> showBillingMenu();
-					case 3 -> showPlans();
-					case 4 -> showSubscription();
-					case 5 -> showAnnualRevenue();
-					case 0 -> running = false;
-					default -> System.out.println("Invalid choice, try again!");
+				case 1 -> manageUsers();
+				case 2 -> showBillingMenu();
+				case 3 -> showPlans();
+				case 4 -> showSubscription();
+				case 5 -> showAnnualRevenue();
+				case 0 -> running = false;
+				default -> System.out.println("Invalid choice, try again!");
 				}
 
 			} catch (Exception e) {
 				System.out.println("Invalid input, try again!");
-				input.nextLine();
 			}
 		}
 	}
 
 	public static void displayMenu() {
-		System.out.println();
 		System.out.println("=-=-=-=-=- Main Menu -=-=-=-=-=");
 		System.out.println("1. User Management");
 		System.out.println("2. Billing Options");
@@ -55,32 +53,16 @@ public class Main {
 		System.out.println("0. Back to main menu");
 
 		switch (readInt("Select choice: ", 0, 5)) {
-			case 1:
-				createUser();
-				break;
-			case 2:
-				displayUsers();
-				break;
-			case 3:
-				displayUserDetails();
-				break;
-			case 4:
-				displayUserSubscription();
-				break;
-			case 5:
-				deleteUser();
-				break;
-			case 0:
-				return;
-			default:
-				System.out.println("Invalid choice, try again!");
+		case 1 -> createUser();
+		case 2 -> displayUsers();
+		case 3 -> displayUserDetails();
+		case 4 -> displayUserSubscription();
+		case 5 -> deleteUser();
+		case 0 -> { }
+		default -> System.out.println("Invalid choice, try again!");
 		}
 	}
 
-public static void printField(String label, String value) {
-    System.out.printf("%-20s: %s%n", label, value);
-}
-	
 	public static void createUser() {
 		System.out.println("");
 		System.out.println("Add new user:");
@@ -112,15 +94,15 @@ public static void printField(String label, String value) {
 		Subscription subscription = new Subscription(subscriptionID, bandwidthChoice);
 
 		switch (userType) {
-			case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-					subscription));
-			case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-					subscription));
-			default -> System.out.println("Invalid choice, try again.");
+		case 1 -> users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+				subscription));
+		case 2 -> users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
+				subscription));
+		default -> System.out.println("Invalid choice, try again.");
 		}
 
 
-		
+
 		System.out.println("\nSuccessfully added: ");
 		printField("Name", firstName + " " + lastName);
 		printField("User ID", userID);
@@ -237,10 +219,10 @@ public static void printField(String label, String value) {
 		System.out.print("Select choice: ");
 
 		switch (input.nextInt()) {
-			case 1 -> generateBill();
-			case 2 -> displayUserBills();
-			case 3 -> displayBillsByDate();
-			default -> { }
+		case 1 -> generateBill();
+		case 2 -> displayUserBills();
+		case 3 -> displayBillsByDate();
+		default -> { }
 		}
 	}
 
@@ -359,10 +341,6 @@ public static void printField(String label, String value) {
 		}
 	}
 
-	public static void selectBillingOptions() {
-		input.nextLine();
-	}
-
 	public static LocalDate getFormattedDatePaid() {
 		DateTimeFormatter inputDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		String userInput = input.nextLine().trim();
@@ -428,200 +406,204 @@ public static void printField(String label, String value) {
 		System.out.print("\nPress enter to return to main menu...");
 		input.nextLine();
 	}
-// =========================== SHOW ANNUAL REVENUE ============================
-    public static void showAnnualRevenue() {
-        String[] months = {
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-        };
+	// =========================== SHOW ANNUAL REVENUE ============================
+	public static void showAnnualRevenue() {
+		String[] months = {
+				"January", "February", "March", "April", "May", "June",
+				"July", "August", "September", "October", "November", "December"
+		};
 
-        while (true) {
-            System.out.println("\n=== Annual Service Revenue ===");
-            System.out.println("1. View revenue by year");
-            System.out.println("0. Return to main menu");
+		while (true) {
+			System.out.println("\n=== Annual Service Revenue ===");
+			System.out.println("1. View revenue by year");
+			System.out.println("0. Return to main menu");
 
-            int choice = readInt("Select an option: ", 0, 1);
+			int choice = readInt("Select an option: ", 0, 1);
 
-            if (choice == 0) {
-                return;
-            } else {
-                LinkedList<Integer> availableYears = new LinkedList<>();
+			if (choice == 0) {
+				return;
+			} else {
+				LinkedList<Integer> availableYears = new LinkedList<>();
 
-                for (User user : users) {
-                    for (Bill bill : user.getBills()) {
-                        if (bill.getDatePaid() != null) {
-                            int billYear = bill.getDatePaid().getYear();
+				for (User user : users) {
+					for (Bill bill : user.getBills()) {
+						if (bill.getDatePaid() != null) {
+							int billYear = bill.getDatePaid().getYear();
 
-                            if (!availableYears.contains(billYear)) {
-                                availableYears.add(billYear);
-                            }
-                        }
-                    }
-                }
+							if (!availableYears.contains(billYear)) {
+								availableYears.add(billYear);
+							}
+						}
+					}
+				}
 
-                if (availableYears.isEmpty()) {
-                    System.out.println("No revenue records found.");
-                } else {
-                    System.out.println("\n=-=-=- Available years: -=-=-=");
-                    System.out.println(availableYears);
-                    int year = readInt("\nEnter a year from the list: ", 1, 9999);
+				if (availableYears.isEmpty()) {
+					System.out.println("No revenue records found.");
+				} else {
+					System.out.println("\n=-=-=- Available years: -=-=-=");
+					System.out.println(availableYears);
+					int year = readInt("\nEnter a year from the list: ", 1, 9999);
 
-                    if (availableYears.contains(year)) {
-                        String revenueID = generateID("ASR");
-                        AnnualServiceRevenue revenue
-                                = new AnnualServiceRevenue(year);
-                        revenue.setRevenueId(revenueID);
+					if (availableYears.contains(year)) {
+						String revenueID = generateID("ASR");
+						AnnualServiceRevenue revenue
+						= new AnnualServiceRevenue(year);
+						revenue.setRevenueId(revenueID);
 
-                        for (User user : users) {
-                            for (Bill bill : user.getBills()) {
-                                revenue.addBill(bill);
-                            }
-                        }
+						for (User user : users) {
+							for (Bill bill : user.getBills()) {
+								revenue.addBill(bill);
+							}
+						}
 
-                        System.out.println("\nRevenue ID: " + revenueID);
-                        System.out.println("Year: " + year);
-                        System.out.printf("Annual revenue: PHP %.2f%n",
-                                revenue.calculateTotalRevenue());
+						System.out.println("\nRevenue ID: " + revenueID);
+						System.out.println("Year: " + year);
+						System.out.printf("Annual revenue: PHP %.2f%n",
+								revenue.calculateTotalRevenue());
 
-                        System.out.print(
-                                "View a specific month's revenue? (Y/N): "
-                        );
-                        String answer = input.nextLine().trim();
+						System.out.print(
+								"View a specific month's revenue? (Y/N): "
+								);
+						String answer = input.nextLine().trim();
 
-                        if (answer.equalsIgnoreCase("Y")) {
-                            for (int i = 0; i < months.length; i++) {
-                                System.out.println((i + 1) + ". " + months[i]);
-                            }
+						if (answer.equalsIgnoreCase("Y")) {
+							for (int i = 0; i < months.length; i++) {
+								System.out.println((i + 1) + ". " + months[i]);
+							}
 
-                            int month = readInt("\nEnter a month: ", 1, 12);
-                            System.out.printf("%s revenue: PHP %.2f%n",
-                                    months[month - 1],
-                                    revenue.calculateMonthlyRevenue(month));
-                        } else if (!answer.equalsIgnoreCase("N")) {
-                            System.out.println("Please enter Y or N.");
-                        }
-                    } else {
-                        System.out.println("\nNo revenue records found for " + year + ".");
-                    }
-                }
-            }
-        }
-    }
-	
-    public static boolean getUserResponse() {
-        while (true) {
-            System.out.print("\nDo you wish to search another user? (Y/N) ");
-            String response = input.nextLine().trim();
+							int month = readInt("\nEnter a month: ", 1, 12);
+							System.out.printf("%s revenue: PHP %.2f%n",
+									months[month - 1],
+									revenue.calculateMonthlyRevenue(month));
+						} else if (!answer.equalsIgnoreCase("N")) {
+							System.out.println("Please enter Y or N.");
+						}
+					} else {
+						System.out.println("\nNo revenue records found for " + year + ".");
+					}
+				}
+			}
+		}
+	}
 
-            if (response.equalsIgnoreCase("Y")) {
-                return true;
-            } else if (response.equalsIgnoreCase("N")) {
-                return false;
-            } else {
-                System.out.println("Invalid input. Please enter Y or N.");
-            }
-        }
-    }
+	public static boolean getUserResponse() {
+		while (true) {
+			System.out.print("\nDo you wish to search another user? (Y/N) ");
+			String response = input.nextLine().trim();
 
-    // UUID Generator
-    public static String generateID(String prefix) {
-        UUID uuid = UUID.randomUUID();
-        String generatedID = uuid.toString().toUpperCase().substring(23, 29);
+			if (response.equalsIgnoreCase("Y")) {
+				return true;
+			} else if (response.equalsIgnoreCase("N")) {
+				return false;
+			} else {
+				System.out.println("Invalid input. Please enter Y or N.");
+			}
+		}
+	}
 
-        return prefix + generatedID;
-    }
+	// UUID Generator
+	public static String generateID(String prefix) {
+		UUID uuid = UUID.randomUUID();
+		String generatedID = uuid.toString().toUpperCase().substring(23, 29);
 
-    /*
+		return prefix + generatedID;
+	}
+
+	/*
 	 * This linearSearch method can be utilized for any methods that require searching.
-     */
-    public static <T> T linearSearch(LinkedList<T> list, String query) {
-        for (T item : list) {
-            if (item.toString().equalsIgnoreCase(query)) {
-                return item;
-            }
-        }
-        return null;
-    }
+	 */
+	public static <T> T linearSearch(LinkedList<T> list, String query) {
+		for (T item : list) {
+			if (item.toString().equalsIgnoreCase(query)) {
+				return item;
+			}
+		}
+		return null;
+	}
 
-    public static void displayPlans() {
-        int i = 1;
-        for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
-            System.out.println(i + ". " + bandwidth);
-            i++;
-        }
-    }
+	public static void displayPlans() {
+		int i = 1;
+		for (NetworkBandwidth bandwidth : NetworkBandwidth.values()) {
+			System.out.println(i + ". " + bandwidth);
+			i++;
+		}
+	}
 
-    public static void displayDiscounts() {
-        int i = 1;
-        for (Discount discount : Discount.values()) {
-            System.out.println(i + ". " + discount);
-            i++;
-        }
-    }
-    // ================== Helper methods for user inputs ==============
+	public static void displayDiscounts() {
+		int i = 1;
+		for (Discount discount : Discount.values()) {
+			System.out.println(i + ". " + discount);
+			i++;
+		}
+	}
+	// ================== Helper methods for user inputs ==============
 
-    public static String readLine(String prompt) {
-        System.out.print(prompt);
-        try {
-            return input.nextLine().trim();
-        } catch (NoSuchElementException e) {
-            System.out.println("\nInput closed. Exiting.");
-            System.exit(0);
-            return "";
-        }
-    }
+	public static String readLine(String prompt) {
+		System.out.print(prompt);
+		try {
+			return input.nextLine().trim();
+		} catch (NoSuchElementException e) {
+			System.out.println("\nInput closed. Exiting.");
+			System.exit(0);
+			return "";
+		}
+	}
 
-    public static int readInt(String prompt, int min, int max) {
-        while (true) {
-            String line = readLine(prompt);
-            if (line.isEmpty()) {
-                continue;
-            }
-            try {
-                int value = Integer.parseInt(line);
-                if (value < min || value > max) {
-                    System.out.println("Please enter a number between " + min + " and " + max + ".");
-                } else {
-                    return value;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a whole number.");
-            }
-        }
-    }
+	public static int readInt(String prompt, int min, int max) {
+		while (true) {
+			String line = readLine(prompt);
+			if (line.isEmpty()) {
+				continue;
+			}
+			try {
+				int value = Integer.parseInt(line);
+				if (value < min || value > max) {
+					System.out.println("Please enter a number between " + min + " and " + max + ".");
+				} else {
+					return value;
+				}
+			} catch (NumberFormatException e) {
+				System.out.println("Invalid input. Please enter a whole number.");
+			}
+		}
+	}
 
-    public static double readDouble(String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            try {
-                return Double.parseDouble(input.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid amount.");
-            }
-        }
-    }
+	public static double readDouble(String prompt) {
+		while (true) {
+			System.out.print(prompt);
+			try {
+				return Double.parseDouble(input.nextLine().trim());
+			} catch (NumberFormatException e) {
+				System.out.println("Please enter a valid amount.");
+			}
+		}
+	}
 
-    // FIELD MUST NOT BE EMPTY.
-    public static String readNonBlank(String prompt) {
-        while (true) {
-            String line = readLine(prompt);
-            if (!line.isEmpty()) {
-                return line;
-            }
-            System.out.println("This field cannot be empty.");
-        }
-    }
+	// FIELD MUST NOT BE EMPTY.
+	public static String readNonBlank(String prompt) {
+		while (true) {
+			String line = readLine(prompt);
+			if (!line.isEmpty()) {
+				return line;
+			}
+			System.out.println("This field cannot be empty.");
+		}
+	}
 
-    public static boolean readYesNo(String prompt) {
-        while (true) {
-            String line = readLine(prompt);
-            if (line.equalsIgnoreCase("Y")) {
-                return true;
-            }
-            if (line.equalsIgnoreCase("N")) {
-                return false;
-            }
-            System.out.println("Invalid input. Please enter Y or N!");
-        }
-    }
+	public static boolean readYesNo(String prompt) {
+		while (true) {
+			String line = readLine(prompt);
+			if (line.equalsIgnoreCase("Y")) {
+				return true;
+			}
+			if (line.equalsIgnoreCase("N")) {
+				return false;
+			}
+			System.out.println("Invalid input. Please enter Y or N!");
+		}
+	}
+	
+	public static void printField(String label, String value) {
+		System.out.printf("%-20s: %s%n", label, value);
+	}
 }
