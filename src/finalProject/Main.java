@@ -37,7 +37,7 @@ public class Main {
 		System.out.println();
 		System.out.println("1. User Management");
 		System.out.println("2. Billing Options");
-		System.out.println("3. View plans and rate");
+		System.out.println("3. View Plans and Rate");
 		System.out.println("4. View User Subscription and Benefits");
 		System.out.println("5. View Annual Service Revenue");
 		System.out.println("0. Exit");
