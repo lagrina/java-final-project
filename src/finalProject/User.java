@@ -3,113 +3,114 @@ package finalProject;
 import java.util.LinkedList;
 
 public abstract class User {
-	private String firstName;
-	private String lastName;
-	private String userID;
-	private String address;
-	protected Subscription subscription;
-	private LinkedList<Bill> bills = new LinkedList<Bill>();
 
-	public User(String firstName, String lastName, String userID, String address, Subscription subscription) {
-		this.firstName = firstName;
-		this.lastName = lastName;
-		this.userID = userID;
-		this.address = address;
-		this.subscription = subscription;
-	}
+    private String firstName;
+    private String lastName;
+    private String userID;
+    private String address;
+    protected Subscription subscription;
+    private LinkedList<Bill> bills = new LinkedList<Bill>();
 
-	public String getFirstName() {
-		return firstName;
-	}
+    public User(String firstName, String lastName, String userID, String address, Subscription subscription) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.userID = userID;
+        this.address = address;
+        this.subscription = subscription;
+    }
 
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
+    public String getFirstName() {
+        return firstName;
+    }
 
-	public String getLastName() {
-		return lastName;
-	}
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
 
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
+    public String getLastName() {
+        return lastName;
+    }
 
-	public String getUserID() {
-		return userID;
-	}
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 
-	public void setUserID(String userID) {
-		this.userID = userID;
-	}
+    public String getUserID() {
+        return userID;
+    }
 
-	public String getAddress() {
-		return address;
-	}
+    public void setUserID(String userID) {
+        this.userID = userID;
+    }
 
-	public void setAddress(String address) {
-		this.address = address;
-	}
+    public String getAddress() {
+        return address;
+    }
 
-	public Subscription getSubscription() {
-		return subscription;
-	}
+    public void setAddress(String address) {
+        this.address = address;
+    }
 
-	public void setSubscription(Subscription subscription) {
-		this.subscription = subscription;
-	}
+    public Subscription getSubscription() {
+        return subscription;
+    }
 
-	public LinkedList<Bill> getBills() {
-		return bills;
-	}
+    public void setSubscription(Subscription subscription) {
+        this.subscription = subscription;
+    }
 
-	public void setBills(LinkedList<Bill> bills) {
-		this.bills = bills;
-	}
+    public LinkedList<Bill> getBills() {
+        return bills;
+    }
 
-	public void addBill(Bill bill) {
-		bills.add(bill);
-	}
+    public void setBills(LinkedList<Bill> bills) {
+        this.bills = bills;
+    }
 
-	public int getTotalBills() {
-		return bills.size();
-	}
+    public void addBill(Bill bill) {
+        bills.add(bill);
+    }
 
-	public double getTotalAmountDue() {
-		double total = 0;
-		for (Bill bill : bills) {
-			total += bill.getOutstandingBalance();
-		}
-		return total;
-	}
+    public int getTotalBills() {
+        return bills.size();
+    }
 
-	public String getFullName() {
-		return this.firstName + " " + this.lastName;
-	}
+    public double getTotalAmountDue() {
+        double total = 0;
+        for (Bill bill : bills) {
+            total += bill.getOutstandingBalance();
+        }
+        return total;
+    }
 
-	public abstract String getUserType();
+    public String getFullName() {
+        return this.firstName + " " + this.lastName;
+    }
 
-	public abstract double getSubscriptionRate();
+    public abstract String getUserType();
 
-	public void displayInfo() {
-		System.out.println("\n--User Information--");
-		System.out.println("Full Name: " + getFullName());
-		System.out.println("User ID: " + userID);
-		System.out.println("Address: " + address);
+    public abstract double getSubscriptionRate();
 
-		if (subscription != null) {
-			// System.out.println("Subscription: " + subscription.getSubscriptionName());
-		} else {
-			System.out.println("Subscription: None");
-		}
+    public void displayInfo() {
+        System.out.println("\n=-=-= User Information =-=-=");
+        System.out.println("Full Name: " + getFullName());
+        System.out.println("User ID: " + userID);
+        System.out.println("Address: " + address);
 
-		System.out.println("Bills: ");
-		if (bills.isEmpty()) {
-			System.out.println(" no bills");
-		} else {
-			for (Bill bill : bills) {
-				System.out.printf(" - %s | Total: Php %.2f | Balance: Php %.2f | Due: %s%n",
-						bill.getBillId(), bill.getTotalBill(), bill.getOutstandingBalance(), bill.getDueDate());
-			}
-		}
-	}
+        if (subscription != null) {
+            // System.out.println("Subscription: " + subscription.getSubscriptionName());
+        } else {
+            System.out.println("Subscription: None");
+        }
+
+        System.out.println("Bills: ");
+        if (bills.isEmpty()) {
+            System.out.println("No existing bills.");
+        } else {
+            for (Bill bill : bills) {
+                System.out.printf(" - %s | Total: Php %.2f | Balance: Php %.2f | Due: %s%n",
+                        bill.getBillId(), bill.getTotalBill(), bill.getOutstandingBalance(), bill.getDueDate());
+            }
+        }
+    }
 }
