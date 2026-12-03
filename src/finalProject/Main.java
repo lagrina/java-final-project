@@ -17,11 +17,11 @@ public class Main {
 			try {
 				displayMenu();
 				switch (readInt("Select an option: ", 1, 5)) {
-					case 1 -> manageUsers(); // FINISHED
-					case 2 -> showBillingMenu(); // IN PROGRESS
-					case 3 -> showPlans(); //Finished, for checking
-					case 4 -> showSubscription(); // started; free for recheck
-					case 5 -> showAnnualRevenue(); // Finished
+					case 1 -> manageUsers();
+					case 2 -> showBillingMenu();
+					case 3 -> showPlans();
+					case 4 -> showSubscription();
+					case 5 -> showAnnualRevenue();
 					case 0 -> running = false;
 					default -> System.out.println("Invalid choice, try again!");
 				}
@@ -45,7 +45,6 @@ public class Main {
 
 	// =========================== user management ===========================
 	public static void manageUsers() {
-		clearDisplay();
 		System.out.println("\n=== User Management ===");
 		System.out.println("1. Add new user and subscription");
 		System.out.println("2. List users");
@@ -77,9 +76,13 @@ public class Main {
 		}
 	}
 
+public static void printField(String label, String value) {
+    System.out.printf("%-20s: %s%n", label, value);
+}
+	
 	public static void createUser() {
-		clearDisplay();
-		System.out.println("Add user:");
+		System.out.println("");
+		System.out.println("Add new user:");
 
 		System.out.println("1. Premium");
 		System.out.println("2. Regular");
@@ -115,12 +118,15 @@ public class Main {
 			default -> System.out.println("Invalid choice, try again.");
 		}
 
+
+		
 		System.out.println("\nSuccessfully added: ");
-		System.out.println("Name: " + firstName + " " + lastName);
-		System.out.println("User ID: " + userID);
-		System.out.println("Address: " + barangay + ", " + town + ", " + PROVINCE);
+		printField("Name: " + firstName + " " + lastName);
+		printField("User ID: " + userID);
+		printField("Address: " + barangay + ", " + town + ", " + PROVINCE);
 		subscription.displayInfo();
 
+		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
 		System.out.print("Press enter to return to main menu...");
 		input.nextLine();
 	}
@@ -177,7 +183,6 @@ public class Main {
 				if (user.getUserID().equalsIgnoreCase(userID)) {
 					System.out.println("User: " + user.getFullName() + " (" + user.getUserID() + ")");
 					user.getSubscription().displayInfo();
-					;
 					System.out.println("Press enter to return to the menu.");
 					input.nextLine();
 					return;
@@ -235,10 +240,7 @@ public class Main {
 			case 1 -> generateBill();
 			case 2 -> displayUserBills();
 			case 3 -> displayBillsByDate();
-			// case 4 ->
-			default ->
-				{
-				}
+			default -> { }
 		}
 	}
 
@@ -491,26 +493,15 @@ public class Main {
     }
 
     /*
-	 * This linearSearch method can be utilized for any methods that require
-	 * searching.
-	 * ambot, wala pako kabalo kung paano ni i plastar
+	 * This linearSearch method can be utilized for any methods that require searching.
      */
     public static <T> T linearSearch(LinkedList<T> list, String query) {
-
         for (T item : list) {
-
             if (item.toString().equalsIgnoreCase(query)) {
                 return item;
             }
-
         }
         return null;
-    }
-
-    public static void clearDisplay() {
-        for (int i = 0; i < 100; i++) {
-            System.out.println();
-        }
     }
 
     public static void displayPlans() {
