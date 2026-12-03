@@ -19,9 +19,9 @@ public class Main {
 				switch (readInt("Select an option: ", 1, 5)) {
 				case 1 -> manageUsers(); // FINISHED
 				case 2 -> showBillingMenu(); // IN PROGRESS
-				case 3 -> showPlans(); // NOT STARTED
+				case 3 -> showPlans(); // free for checking
 				case 4 -> showSubscription(); // started; free for recheck
-				case 5 -> showAnnualRevenue(); // NOT STARTED
+				case 5 -> showAnnualRevenue(); // Finished
 				case 0 -> running = false;
 				default -> System.out.println("Invalid choice, try again!");
 				}
