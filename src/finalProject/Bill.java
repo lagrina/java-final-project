@@ -29,10 +29,9 @@ public class Bill {
 		this.isPaid = (this.outstandingBalance <= 0);
 	}
 
-	public double getTotalBill() {
+	public double getTotalBill(){
 		return this.totalBill;
 	}
-
 	public void setTotalBill(double totalBill) {
 		this.totalBill = totalBill;
 	}
@@ -48,7 +47,7 @@ public class Bill {
 	public User getUser() {
 		return user;
 	}
-
+	
 	public void setUser(User user) {
 		this.user = user;
 	}
@@ -95,24 +94,17 @@ public class Bill {
 		this.dueDate = dueDate;
 	}
 
-	private double calculateTotalBill() {
+	public double calculateTotalBill() {
 		boolean isRegular = user.getUserType().equalsIgnoreCase("REGULAR");
-		double rate = isRegular
-				? subscription.getNetworkBandwidth().getNetworkRate()
-				: user.getSubscriptionRate();
+		double rate = user.getSubscriptionRate();
 
 		if (isRegular && datePaid != null && dueDate != null && datePaid.isAfter(dueDate)) {
 			rate += calculateAdditionalFee();
 		}
 
-		double discountRate = switch (discount) {
-			case PWD, SENIORCITIZEN -> 0.20;
-			case SEASONALREGULARDISCOUNT -> 0.05;
-			case SEASONALPREMIUMDISCOUNT -> 0.10;
-			default -> 0.0;
-		};
+		double discountAmount = getTotalDiscount();
 
-		return rate - (rate * discountRate);
+		return rate - discountAmount;
 	}
 
 	public double getTotalDiscount() {
@@ -136,22 +128,19 @@ public class Bill {
 		return Math.max(0, remaining);
 	}
 
-	// Automatic due date: 30th of month or end of February (steps back 1 month if
-	// cutoff not yet reached)
-	// it also identifies if the user's billing history from the previous month has
-	// been paid or not
+	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
+	// it also identifies if the user's billing history from the previous month has been paid or not
 	public static LocalDate getDueDate(User user) {
 		LocalDate today = LocalDate.now();
-		boolean isEndOfFebruary = (today.getMonth() == Month.FEBRUARY
-				&& today.getDayOfMonth() == today.lengthOfMonth());
+		boolean isEndOfFebruary = (today.getMonth() == Month.FEBRUARY && today.getDayOfMonth() == today.lengthOfMonth());
 		boolean isCurrentMonthCutOff = (today.getDayOfMonth() >= 30) || isEndOfFebruary;
 		LocalDate currentCutOff = (today.getMonth() == Month.FEBRUARY)
-				? today.withDayOfMonth(today.lengthOfMonth())
-				: today.withDayOfMonth(30);
+					? today.withDayOfMonth(today.lengthOfMonth())
+					: today.withDayOfMonth(30);
 		LocalDate previousMonth = today.minusMonths(1);
 		LocalDate previousCutOff = (previousMonth.getMonth() == Month.FEBRUARY)
-				? previousMonth.withDayOfMonth(previousMonth.lengthOfMonth())
-				: previousMonth.withDayOfMonth(30);
+					? previousMonth.withDayOfMonth(previousMonth.lengthOfMonth())
+					: previousMonth.withDayOfMonth(30);
 
 		if (isCurrentMonthCutOff) {
 			return currentCutOff;
@@ -183,3 +172,4 @@ public class Bill {
 		}
 	}
 }
+
