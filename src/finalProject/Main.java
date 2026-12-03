@@ -151,7 +151,7 @@ public class Main {
 	}
 
 	public static void displayUserSubscription() {
-		String searchUser = readLine("Enter User ID (type cancel to return): ");
+		String searchUser = readLine("Enter User ID or Last Name (type cancel to return): ");
 
 		if (searchUser.equalsIgnoreCase("cancel")) {
 			return;
@@ -230,9 +230,8 @@ public class Main {
 
 		System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
 		displayDiscounts();
-		System.out.println("\nSelect discount:");
 
-		int discountChoice = readInt("Select discount: ", 1, 5);
+		int discountChoice = readInt("\nSelect discount: ", 1, 5);
 
 		Discount discount = Discount.values()[discountChoice - 1];
 
