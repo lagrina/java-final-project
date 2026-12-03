@@ -262,8 +262,9 @@ public static void printField(String label, String value) {
 			return;
 		}
 
-		System.out.println("\nSelect discount:");
+		System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
 		displayDiscounts();
+		System.out.println("\nSelect discount:");
 
 		int discountChoice = input.nextInt();
 		input.nextLine();
@@ -404,6 +405,7 @@ public static void printField(String label, String value) {
 			System.out.println("\nNo registered users found, please add a user.");
 		} else {
 			for (User user : users) {
+				System.out.println("");
 				System.out.println("\n=-=-= User Information =-=-=");
 				System.out.println("Name: " + user.getFullName());
 				System.out.println("User ID: " + user.getUserID());
