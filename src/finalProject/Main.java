@@ -19,20 +19,15 @@ public class Main {
 			try {
 				displayMenu();
 				switch (readChoice("Select an option: ", 0, 5)) {
-				case 1 ->
-				manageUsers();
-				case 2 ->
-				showBillingMenu();
-				case 3 ->
-				showPlans();
-				case 4 ->
-				showSubscription();
-				case 5 ->
-				showAnnualRevenue();
-				case 0 -> {
-					running = false;
-					System.out.println("Exiting...");
-				}
+					case 1 -> manageUsers();
+					case 2 -> showBillingMenu();
+					case 3 -> showPlans();
+					case 4 -> showSubscription();
+					case 5 -> showAnnualRevenue();
+					case 0 -> {
+						running = false;
+						System.out.println("Exiting...");
+					}
 				}
 
 			} catch (Exception e) {
@@ -65,20 +60,13 @@ public class Main {
             System.out.println("0. Back to main menu");
 
             switch (readChoice("Select choice: ", 0, 7)) {
-                case 1 ->
-                    createUser();
-                case 2 ->
-                    displayUsers();
-                case 3 ->
-                    displayUserDirectory();
-                case 4 ->
-                    sortUsersByOutstandingBalance();
-                case 5 ->
-                    displayUserDetails();
-                case 6 ->
-                    displayUserSubscription();
-                case 7 ->
-                    deleteUser();
+                case 1 -> createUser();
+                case 2 -> displayUsers();
+                case 3 -> displayUserDirectory();
+                case 4 -> sortUsersByOutstandingBalance();
+                case 5 -> displayUserDetails();
+                case 6 -> displayUserSubscription();
+                case 7 -> deleteUser();
                 case 0 -> {
                     return;
                 }
@@ -87,7 +75,7 @@ public class Main {
     }
 
 	public static void createUser() {
-		System.out.println("");
+		System.out.println();
 		System.out.println("Add new user:");
 
 		System.out.println("1. Premium");
@@ -110,6 +98,7 @@ public class Main {
 		
 		String barangay = readNonBlank("Barangay: ");
 		String town = readNonBlank("Town: ");
+		String address = barangay + ", " + town + ", " + PROVINCE;
 
 		System.out.println("\n=-=-= Subscription Plans =-=-=");
 		displayPlans();
@@ -123,12 +112,8 @@ public class Main {
 		Subscription subscription = new Subscription(subscriptionID, bandwidthChoice);
 
 		switch (userType) {
-		case 1 ->
-		users.add(new PremiumUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-				subscription));
-		case 2 ->
-		users.add(new RegularUser(firstName, lastName, userID, barangay + ", " + town + ", " + PROVINCE,
-				subscription));
+		case 1 -> users.add(new PremiumUser(firstName, lastName, userID, address, subscription));
+		case 2 -> users.add(new RegularUser(firstName, lastName, userID, address, subscription));
 		}
 
 		System.out.println("\nSuccessfully added: ");
@@ -145,7 +130,6 @@ public class Main {
 	}
 
 	public static void displayUsers() {
-
 		System.out.println();
 
 		if (users.isEmpty()) {
@@ -167,7 +151,6 @@ public class Main {
 	}
 
 	public static void displayUserDirectory() {
-
 		if (users.isEmpty()) {
 			System.out.println("\nNo registered users found.");
 			return;
@@ -184,30 +167,30 @@ public class Main {
 		LinkedList<User> arrangedUsers = new LinkedList<>(users);
 
 		switch (readChoice("Enter choice: ", 0, 2)) {
-		case 1 -> {
-			arrangedUsers.sort(
-					Comparator.comparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
-					.thenComparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER)
-					);
+			case 1 -> {
+				arrangedUsers.sort(
+						Comparator.comparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+						.thenComparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER)
+						);
 
-			System.out.println("\n=-=-= User Directory: Alphabetical Order =-=-=");
-			displayDirectoryEntries(arrangedUsers, true);
-		}
+				System.out.println("\n=-=-= User Directory: Alphabetical Order =-=-=");
+				displayDirectoryEntries(arrangedUsers, true);
+			}
 
-		case 2 -> {
-			arrangedUsers.sort(
-					Comparator.<User>comparingInt(user
-							-> user.getUserType().equalsIgnoreCase("Premium") ? 0 : 1
-							).thenComparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
-					);
+			case 2 -> {
+				arrangedUsers.sort(
+						Comparator.<User>comparingInt(user
+								-> user.getUserType().equalsIgnoreCase("Premium") ? 0 : 1
+								).thenComparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+						);
 
-			System.out.println("\n=-=-= User Directory: Account Type =-=-=");
-			displayDirectoryEntries(arrangedUsers, false);
-		}
+				System.out.println("\n=-=-= User Directory: Account Type =-=-=");
+				displayDirectoryEntries(arrangedUsers, false);
+			}
 
-		case 0 -> {
-			return;
-		}
+			case 0 -> {
+				return;
+			}
 		}
 
 		System.out.println("\nPress enter to return to main menu...");
@@ -217,8 +200,7 @@ public class Main {
 	//display user directory
 	public static void displayDirectoryEntries(LinkedList<User> directory, boolean lastNameFirst) {
 
-		System.out.printf("%-5s %-15s %-30s %-15s%n",
-				"No.", "User ID", "Name", "Account Type");
+		System.out.printf("%-5s %-15s %-30s %-15s%n", "No.", "User ID", "Name", "Account Type");
 
 		System.out.println("-----------------------------------------------------------------------");
 
@@ -327,10 +309,7 @@ public class Main {
 	        return;
 	    }
 
-	    boolean confirm = readYesNo(
-	            "Are you sure you want to delete " + selectedUser.getFullName()
-	                    + " (" + selectedUser.getUserID() + ")? (Y/N): "
-	    );
+	    boolean confirm = readYesNo("Are you sure you want to delete " + selectedUser.getFullName()+ " (" + selectedUser.getUserID() + ")? (Y/N): ");
 
 	    if (confirm) {
 	        users.remove(selectedUser);
@@ -347,11 +326,11 @@ public class Main {
 			System.out.println("0. Back");
 
 			switch (readChoice("Enter an option: ", 0, 2)) {
-			case 1 -> generateBill();
-			case 2 -> displayUserBills();
-			case 0 -> {
-				return;
-			}
+				case 1 -> generateBill();
+				case 2 -> displayUserBills();
+				case 0 -> {
+					return;
+				}
 			}
 		}
 	}
@@ -369,28 +348,28 @@ public class Main {
            double totalOutstanding = selectedUser.getTotalAmountDue();
 
            if (totalOutstanding > selectedUser.getSubscriptionRate()){
-				System.out.printf("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).%n",
-					totalOutstanding, selectedUser.getSubscriptionRate());
-				System.out.println("Oldest unpaid bills must be settled first.");
+        	   System.out.printf("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).%n",
+        			   totalOutstanding, selectedUser.getSubscriptionRate());
+        	   System.out.println("Oldest unpaid bills must be settled first.");
 
-				if (!readYesNo("Do you want to settle the oldest bills now? (Y/N): ")) {
-					return;
-				}
+        	   if (!readYesNo("Do you want to settle the oldest bills now? (Y/N): ")) {
+        		   return;
+        	   }
 
-				double settlementAmount = readDouble("Enter payment amount for oldest bills: ");
-				System.out.print("Date Paid (dd/MM/yyyy): ");
-				LocalDate settlementDate = getFormattedDatePaid();
+        	   double settlementAmount = readDouble("Enter payment amount for oldest bills: ");
+        	   System.out.print("Date Paid (dd/MM/yyyy): ");
+        	   LocalDate settlementDate = getFormattedDatePaid();
 
-				selectedUser.settleOldBills(settlementAmount, settlementDate);
+        	   selectedUser.settleOldBills(settlementAmount, settlementDate);
 
-				// Re-check if remaining outstanding balance is still above the subscription rate
-				if (selectedUser.getTotalAmountDue() > selectedUser.getSubscriptionRate()) {
-					System.out.printf("Remaining outstanding balance (Php %.2f) still exceeds subscription rate (Php %.2f). Cannot generate new bill.%n",
-							selectedUser.getTotalAmountDue(), selectedUser.getSubscriptionRate());
-					return;
-				}
+        	   // Re-check if remaining outstanding balance is still above the subscription rate
+        	   if (selectedUser.getTotalAmountDue() > selectedUser.getSubscriptionRate()) {
+        		   System.out.printf("Remaining outstanding balance (Php %.2f) still exceeds subscription rate (Php %.2f). Cannot generate new bill.%n",
+        				   selectedUser.getTotalAmountDue(), selectedUser.getSubscriptionRate());
+        		   return;
+        	   }
 
-				System.out.println("Oldest bills settled! Proceeding to generate new bill...\n");
+        	   System.out.println("Oldest bills settled! Proceeding to generate new bill...\n");
            }
 
            System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
@@ -406,10 +385,11 @@ public class Main {
            LocalDate dueDate = Bill.getDueDate(selectedUser);
            System.out.print("Date Paid: ");
            LocalDate datePaid = getFormattedDatePaid();
+
            String billID = generateID("BILL");
-  
            Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
            selectedUser.addBill(bill);
+
            System.out.println("Added bill");
            bill.displayInfo();
        } catch (IllegalArgumentException e) {
@@ -435,7 +415,7 @@ public class Main {
 		} else {
 			System.out.println("User not found.");
 		}
-		
+
 		readYesNo("\nDo you wish to search another user? (Y/N)");
 	}
 
