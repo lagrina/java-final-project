@@ -134,6 +134,14 @@ public class Bill {
 		};
 	}
 
+	public double calculateSubtotal(){
+		boolean isRegular = user.getUserType().equalsIgnoreCase("REGULAR");
+		if(isRegular){
+			return user.getSubscriptionRate();
+		}
+		
+		return user.getSubscriptionRate();
+	}
 	public double calculateAdditionalFee() {
 		double baseRate = this.subscription.getNetworkBandwidth().getNetworkRate();
 		return baseRate * 0.01;
@@ -194,16 +202,11 @@ public class Bill {
 		System.out.println("\n=-=-=-=-= Bill Information =-=-=-=-=");
 		Main.printField("Bill ID", billId);
 		Main.printField("Discount Type", discount.getDescription());
-		Main.printField("Discount Rate", String.valueOf(discount.getDiscountRate()));
+		Main.printField("User Discount Rate", String.format("%.1f%%",discount.getDiscountRate()*100));
+		Main.printField("Subtotal", String.format("Php %.2f", this.calculateSubtotal()));
+		Main.printField("Less Discount", String.format("Php %.2f", this.getTotalDiscount()));
+		System.out.println("----------------------------------------------------------------------");
 		Main.printField("Net Total Bill", String.format("Php %.2f", this.calculateTotalBill()));
-		Main.printField("Amount Paid", String.format("Php %.2f", this.amountPaid));
-		Main.printField("Change", String.format("Php %.2f" , this.calculateChange()));
-		Main.printField("Outstanding Balance", String.format("Php %.2f", this.outstandingBalance));
-		Main.printField("Status", isPaid ? "PAID" : "UNPAID");
 		Main.printField("Due Date ", getDueDate() != null ? getDueDate().format(formatter) : "Due date not available.");
-		if (this.datePaid != null) {
-			Main.printField("Date Paid", datePaid.format(formatter));
-		}
-
 	}
 }
