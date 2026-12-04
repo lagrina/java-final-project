@@ -52,36 +52,39 @@ public class Main {
 	}
 
 	// =========================== user management ===========================
-	public static void manageUsers() {
-		while (true) {
-			System.out.println("\n=== User Management ===");
-			System.out.println("1. Add new user and subscription");
-			System.out.println("2. List users");
-			System.out.println("3. View user directory");
-			System.out.println("4. Fetch user info");
-			System.out.println("5. Show user subscription");
-			System.out.println("6. Delete existing user");
-			System.out.println("0. Back to main menu");
+    public static void manageUsers() {
+        while (true) {
+            System.out.println("\n=== User Management ===");
+            System.out.println("1. Add new user and subscription");
+            System.out.println("2. List users");
+            System.out.println("3. View user directory");
+            System.out.println("4. Sort by outstanding balance (highest to lowest)");
+            System.out.println("5. Fetch user info");
+            System.out.println("6. Show user subscription");
+            System.out.println("7. Delete existing user");
+            System.out.println("0. Back to main menu");
 
-			switch (readChoice("Select choice: ", 0, 6)) {
-			case 1 ->
-			createUser();
-			case 2 ->
-			displayUsers();
-			case 3 ->
-			displayUserDirectory();
-			case 4 ->
-			displayUserDetails();
-			case 5 ->
-			displayUserSubscription();
-			case 6 ->
-			deleteUser();
-			case 0 -> {
-				return;
-			}
-			}
-		}
-	}
+            switch (readChoice("Select choice: ", 0, 7)) {
+                case 1 ->
+                    createUser();
+                case 2 ->
+                    displayUsers();
+                case 3 ->
+                    displayUserDirectory();
+                case 4 ->
+                    sortUsersByOutstandingBalance();
+                case 5 ->
+                    displayUserDetails();
+                case 6 ->
+                    displayUserSubscription();
+                case 7 ->
+                    deleteUser();
+                case 0 -> {
+                    return;
+                }
+            }
+        }
+    }
 
 	public static void createUser() {
 		System.out.println("");
@@ -237,6 +240,27 @@ public class Main {
 					user.getUserType());
 
 			counter++;
+		}
+	}
+
+	public static void sortUsersByOutstandingBalance() {
+		users.sort(
+				Comparator.comparingDouble(User::getTotalAmountDue)
+				.reversed()
+				.thenComparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+				);
+
+		System.out.println("\nUsers sorted by outstanding balance (highest to lowest):");
+
+		if (users.isEmpty()) {
+			System.out.println("No users found.");
+		} else {
+			for (User user : users) {
+				System.out.printf("%s | ID: %s | Outstanding balance: PHP %.2f%n",
+						user.getFullName(),
+						user.getUserID(),
+						user.getTotalAmountDue());
+			}
 		}
 	}
 
@@ -404,27 +428,6 @@ public class Main {
 				if (bill.getDatePaid().getYear() == year) {
 					System.out.println(bill.getBillId() + " (" + user.getFullName() + ")");
 				}
-			}
-		}
-	}
-
-	public static void sortUsersByOutstandingBalance() {
-		users.sort(
-				Comparator.comparingDouble(User::getTotalAmountDue)
-				.reversed()
-				.thenComparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
-				);
-
-		System.out.println("\nUsers sorted by outstanding balance (highest to lowest):");
-
-		if (users.isEmpty()) {
-			System.out.println("No users found.");
-		} else {
-			for (User user : users) {
-				System.out.printf("%s | ID: %s | Outstanding balance: PHP %.2f%n",
-						user.getFullName(),
-						user.getUserID(),
-						user.getTotalAmountDue());
 			}
 		}
 	}
