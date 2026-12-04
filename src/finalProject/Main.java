@@ -47,32 +47,32 @@ public class Main {
 	}
 
 	// =========================== user management ===========================
-    public static void manageUsers() {
-        while (true) {
-            System.out.println("\n=== User Management ===");
-            System.out.println("1. Add new user and subscription");
-            System.out.println("2. List users");
-            System.out.println("3. View user directory");
-            System.out.println("4. Sort by outstanding balance (highest to lowest)");
-            System.out.println("5. Fetch user info");
-            System.out.println("6. Show user subscription");
-            System.out.println("7. Delete existing user");
-            System.out.println("0. Back to main menu");
+	public static void manageUsers() {
+		while (true) {
+			System.out.println("\n=== User Management ===");
+			System.out.println("1. Add new user and subscription");
+			System.out.println("2. List users");
+			System.out.println("3. View user directory");
+			System.out.println("4. Sort by outstanding balance (highest to lowest)");
+			System.out.println("5. Fetch user info");
+			System.out.println("6. Show user subscription");
+			System.out.println("7. Delete existing user");
+			System.out.println("0. Back to main menu");
 
-            switch (readChoice("Select choice: ", 0, 7)) {
-                case 1 -> createUser();
-                case 2 -> displayUsers();
-                case 3 -> displayUserDirectory();
-                case 4 -> sortUsersByOutstandingBalance();
-                case 5 -> displayUserDetails();
-                case 6 -> displayUserSubscription();
-                case 7 -> deleteUser();
-                case 0 -> {
-                    return;
-                }
-            }
-        }
-    }
+			switch (readChoice("Select choice: ", 0, 7)) {
+				case 1 -> createUser();
+				case 2 -> displayUsers();
+				case 3 -> displayUserDirectory();
+				case 4 -> sortUsersByOutstandingBalance();
+				case 5 -> displayUserDetails();
+				case 6 -> displayUserSubscription();
+				case 7 -> deleteUser();
+				case 0 -> {
+					return;
+				}
+			}
+		}
+	}
 
 	public static void createUser() {
 		System.out.println();
@@ -295,26 +295,26 @@ public class Main {
 
 	public static void deleteUser() {
 		System.out.println();
-		
+
 		String searchUser = readLine("Enter User ID or Last Name to delete (type cancel to return): ");
 
 		if (searchUser.equalsIgnoreCase("cancel")) {
-	        return;
-	    }
+			return;
+		}
 
-	    User selectedUser = findUser(users, searchUser);
+		User selectedUser = findUser(users, searchUser);
 
-	    if (selectedUser == null) {
-	        System.out.println("\nUser not found.");
-	        return;
-	    }
+		if (selectedUser == null) {
+			System.out.println("\nUser not found.");
+			return;
+		}
 
-	    boolean confirm = readYesNo("Are you sure you want to delete " + selectedUser.getFullName()+ " (" + selectedUser.getUserID() + ")? (Y/N): ");
+		boolean confirm = readYesNo("Are you sure you want to delete " + selectedUser.getFullName()+ " (" + selectedUser.getUserID() + ")? (Y/N): ");
 
-	    if (confirm) {
-	        users.remove(selectedUser);
-	        System.out.println("User successfully deleted.");
-	    }
+		if (confirm) {
+			users.remove(selectedUser);
+			System.out.println("User successfully deleted.");
+		}
 	}
 
 	// =========================== billing options ===========================
@@ -336,67 +336,67 @@ public class Main {
 	}
 
 	public static void generateBill() {
-       try {
-           String searchUser = readLine("Enter User ID or Last name: ");
-           User selectedUser = findUser(users, searchUser);
+		try {
+			String searchUser = readLine("Enter User ID or Last name: ");
+			User selectedUser = findUser(users, searchUser);
 
-           if (selectedUser == null || selectedUser.getSubscription() == null) {
-               System.out.println("User not found or has no subscription.");
-               return;
-           }
+			if (selectedUser == null || selectedUser.getSubscription() == null) {
+				System.out.println("User not found or has no subscription.");
+				return;
+			}
 
-           double totalOutstanding = selectedUser.getTotalAmountDue();
+			double totalOutstanding = selectedUser.getTotalAmountDue();
 
-           if (totalOutstanding > selectedUser.getSubscriptionRate()){
-        	   System.out.printf("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).%n",
-        			   totalOutstanding, selectedUser.getSubscriptionRate());
-        	   System.out.println("Oldest unpaid bills must be settled first.");
+			if (totalOutstanding > selectedUser.getSubscriptionRate()){
+				System.out.printf("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).%n",
+						totalOutstanding, selectedUser.getSubscriptionRate());
+				System.out.println("Oldest unpaid bills must be settled first.");
 
-        	   if (!readYesNo("Do you want to settle the oldest bills now? (Y/N): ")) {
-        		   return;
-        	   }
+				if (!readYesNo("Do you want to settle the oldest bills now? (Y/N): ")) {
+					return;
+				}
 
-        	   double settlementAmount = readDouble("Enter payment amount for oldest bills: ");
-        	   System.out.print("Date Paid (dd/MM/yyyy): ");
-        	   LocalDate settlementDate = getFormattedDatePaid();
+				double settlementAmount = readDouble("Enter payment amount for oldest bills: ");
+				System.out.print("Date Paid (dd/MM/yyyy): ");
+				LocalDate settlementDate = getFormattedDatePaid();
 
-        	   selectedUser.settleOldBills(settlementAmount, settlementDate);
+				selectedUser.settleOldBills(settlementAmount, settlementDate);
 
-        	   // Re-check if remaining outstanding balance is still above the subscription rate
-        	   if (selectedUser.getTotalAmountDue() > selectedUser.getSubscriptionRate()) {
-        		   System.out.printf("Remaining outstanding balance (Php %.2f) still exceeds subscription rate (Php %.2f). Cannot generate new bill.%n",
-        				   selectedUser.getTotalAmountDue(), selectedUser.getSubscriptionRate());
-        		   return;
-        	   }
+				// Re-check if remaining outstanding balance is still above the subscription rate
+				if (selectedUser.getTotalAmountDue() > selectedUser.getSubscriptionRate()) {
+					System.out.printf("Remaining outstanding balance (Php %.2f) still exceeds subscription rate (Php %.2f). Cannot generate new bill.%n",
+							selectedUser.getTotalAmountDue(), selectedUser.getSubscriptionRate());
+					return;
+				}
 
-        	   System.out.println("Oldest bills settled! Proceeding to generate new bill...\n");
-           }
+				System.out.println("Oldest bills settled! Proceeding to generate new bill...\n");
+			}
 
-           System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
-           displayDiscounts();
-           int discountChoice = readChoice("\nSelect discount: ", 1, 5);
-           Discount discount = Discount.values()[discountChoice - 1];
+			System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
+			displayDiscounts();
+			int discountChoice = readChoice("\nSelect discount: ", 1, 5);
+			Discount discount = Discount.values()[discountChoice - 1];
 
-           System.out.print("Amount Paid: ");
-           double amountPaid = input.nextDouble();
-           input.nextLine();
+			System.out.print("Amount Paid: ");
+			double amountPaid = input.nextDouble();
+			input.nextLine();
 
-           System.out.println("\n=-=-= Billing Date =-=-=");
-           LocalDate dueDate = Bill.getDueDate(selectedUser);
-           System.out.print("Date Paid: ");
-           LocalDate datePaid = getFormattedDatePaid();
+			System.out.println("\n=-=-= Billing Date =-=-=");
+			LocalDate dueDate = Bill.getDueDate(selectedUser);
+			System.out.print("Date Paid: ");
+			LocalDate datePaid = getFormattedDatePaid();
 
-           String billID = generateID("BILL");
-           Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
-           selectedUser.addBill(bill);
+			String billID = generateID("BILL");
+			Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
+			selectedUser.addBill(bill);
 
-           System.out.println("Added bill");
-           bill.displayInfo();
-       } catch (IllegalArgumentException e) {
-           System.out.println(e.getMessage());
-       }
-	   
-   }
+			System.out.println("Added bill");
+			bill.displayInfo();
+		} catch (IllegalArgumentException e) {
+			System.out.println(e.getMessage());
+		}
+
+	}
 
 	public static void displayUserBills() {
 		String searchUser = readLine("Enter User ID or Last name: ");
@@ -480,45 +480,45 @@ public class Main {
 		input.nextLine();
 	}
 
-    // ============ show subscription ==============
-    public static void showSubscription() {
-        System.out.println("\n=-=-= User Subscriptions =-=-=");
+	// ============ show subscription ==============
+	public static void showSubscription() {
+		System.out.println("\n=-=-= User Subscriptions =-=-=");
 
-        if (users.isEmpty()) {
-            System.out.println("\nNo registered users found, please add a user.");
-        } else {
-            String searchUser = readLine("Enter User ID or Last Name (type cancel to return): ");
+		if (users.isEmpty()) {
+			System.out.println("\nNo registered users found, please add a user.");
+		} else {
+			String searchUser = readLine("Enter User ID or Last Name (type cancel to return): ");
 
-            if (!searchUser.equalsIgnoreCase("cancel")) {
-                User user = findUser(users, searchUser);
+			if (!searchUser.equalsIgnoreCase("cancel")) {
+				User user = findUser(users, searchUser);
 
-                if (user == null) {
-                    System.out.println("\nUser not found.");
-                } else {
-                    System.out.println();
-                    System.out.println("\n=-=-= User Information =-=-=");
-                    System.out.println("Name: " + user.getFullName());
-                    System.out.println("User ID: " + user.getUserID());
-                    System.out.println("User Type: " + user.getUserType());
+				if (user == null) {
+					System.out.println("\nUser not found.");
+				} else {
+					System.out.println();
+					System.out.println("\n=-=-= User Information =-=-=");
+					System.out.println("Name: " + user.getFullName());
+					System.out.println("User ID: " + user.getUserID());
+					System.out.println("User Type: " + user.getUserType());
 
-                    Subscription subscription = user.getSubscription();
+					Subscription subscription = user.getSubscription();
 
-                    if (subscription != null) {
-                        System.out.println("\n=-=-= Subscription Details =-=-=");
-                        subscription.displayInfo();
-                        subscription.displayInfo(user.getUserType());
-                    } else {
-                        System.out.println("No active subscription.");
-                    }
+					if (subscription != null) {
+						System.out.println("\n=-=-= Subscription Details =-=-=");
+						subscription.displayInfo();
+						subscription.displayInfo(user.getUserType());
+					} else {
+						System.out.println("No active subscription.");
+					}
 
-                    System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
-                }
-            }
-        }
+					System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+				}
+			}
+		}
 
-        System.out.print("\nPress enter to return to main menu...");
-        input.nextLine();
-    }
+		System.out.print("\nPress enter to return to main menu...");
+		input.nextLine();
+	}
 	// =========================== SHOW ANNUAL REVENUE ============================
 
 	public static void showAnnualRevenue() {
@@ -603,48 +603,48 @@ public class Main {
 
 	public static User findUser(LinkedList<User> list, String query) {
 
-	    LinkedList<User> matches = new LinkedList<>();
-	    Iterator<User> iterator = list.iterator();
+		LinkedList<User> matches = new LinkedList<>();
+		Iterator<User> iterator = list.iterator();
 
-	    while (iterator.hasNext()) {
-	        User user = iterator.next();
+		while (iterator.hasNext()) {
+			User user = iterator.next();
 
-	        if (user.getUserID().equalsIgnoreCase(query)) {
-	            return user;
-	        }
+			if (user.getUserID().equalsIgnoreCase(query)) {
+				return user;
+			}
 
-	        if (user.getLastName().equalsIgnoreCase(query)) {
-	            matches.add(user);
-	        }
-	    }
+			if (user.getLastName().equalsIgnoreCase(query)) {
+				matches.add(user);
+			}
+		}
 
-	    if (matches.isEmpty()) {
-	        return null;
-	    }
+		if (matches.isEmpty()) {
+			return null;
+		}
 
-	    if (matches.size() == 1) {
-	        return matches.getFirst();
-	    }
+		if (matches.size() == 1) {
+			return matches.getFirst();
+		}
 
-	    System.out.println("\nMultiple users found:");
+		System.out.println("\nMultiple users found:");
 
-	    for (User user : matches) {
-	        System.out.println(user.getUserID() + " - " + user.getFullName());
-	    }
+		for (User user : matches) {
+			System.out.println(user.getUserID() + " - " + user.getFullName());
+		}
 
-	    String userID = readLine("\nEnter User ID: ");
+		String userID = readLine("\nEnter User ID: ");
 
-	    iterator = matches.iterator();
+		iterator = matches.iterator();
 
-	    while (iterator.hasNext()) {
-	        User user = iterator.next();
+		while (iterator.hasNext()) {
+			User user = iterator.next();
 
-	        if (user.getUserID().equalsIgnoreCase(userID)) {
-	            return user;
-	        }
-	    }
+			if (user.getUserID().equalsIgnoreCase(userID)) {
+				return user;
+			}
+		}
 
-	    return null;
+		return null;
 	}
 	
 	public static void displayPlans() {
@@ -669,12 +669,12 @@ public class Main {
 	
 	public static boolean userExists(String firstName, String lastName) {
 
-	    for (User user : users) {
-	        if (user.getFirstName().equalsIgnoreCase(firstName)
-	                && user.getLastName().equalsIgnoreCase(lastName)) {
-	            return true;
-	        }
-	    }
+		for (User user : users) {
+			if (user.getFirstName().equalsIgnoreCase(firstName)
+					&& user.getLastName().equalsIgnoreCase(lastName)) {
+				return true;
+			}
+		}
 
 	    return false;
 	}
