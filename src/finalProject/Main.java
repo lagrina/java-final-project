@@ -84,6 +84,7 @@ public class Main {
 	}
 
 	public static void createUser() {
+		System.out.println("");
 		System.out.println("Add new user:");
 
 		System.out.println("1. Premium");
@@ -277,6 +278,8 @@ public class Main {
 			return;
 		}
 
+		System.out.println();
+		System.out.println("=-=-= User Subscription Details =-=-=");
 		System.out.println("User: " + selectedUser.getFullName() + " (" + selectedUser.getUserID() + ")");
 		selectedUser.getSubscription().displayInfo();
 
