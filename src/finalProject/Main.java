@@ -315,7 +315,7 @@ public class Main {
 	}
 
 	// =========================== billing options ===========================
-	private static void showBillingMenu() {
+	public static void showBillingMenu() {
 		while (true) {
 			System.out.println("\n=== Billing Options ===");
 			System.out.println("1. Generate new bill");
@@ -408,7 +408,7 @@ public class Main {
 		}
 	}
 
-	private static void sortUsersByOutstandingBalance() {
+	public static void sortUsersByOutstandingBalance() {
 		users.sort(
 				Comparator.comparingDouble(User::getTotalAmountDue)
 				.reversed()
