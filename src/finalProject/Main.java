@@ -98,6 +98,12 @@ public class Main {
 
 		String firstName = readNonBlank("First name: ");
 		String lastName = readNonBlank("Last name: ");
+		
+		if (userExists(firstName, lastName)) {
+			System.out.println("A user with this name already exists!");
+			return;
+		}
+		
 		String barangay = readNonBlank("Barangay: ");
 		String town = readNonBlank("Town: ");
 
@@ -609,6 +615,19 @@ public class Main {
 	}
 	
 	// ================== Helper methods for user inputs ==============
+	
+	public static boolean userExists(String firstName, String lastName) {
+
+	    for (User user : users) {
+	        if (user.getFirstName().equalsIgnoreCase(firstName)
+	                && user.getLastName().equalsIgnoreCase(lastName)) {
+	            return true;
+	        }
+	    }
+
+	    return false;
+	}
+	
 	public static String readLine(String prompt) {
 		System.out.print(prompt);
 		try {
