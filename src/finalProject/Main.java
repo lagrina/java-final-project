@@ -246,7 +246,7 @@ public class Main {
 			return;
 		}
 
-		User selectedUser = linearSearch(users, searchUser);
+		User selectedUser = findUser(users, searchUser);
 
 		if (selectedUser != null) {
 			selectedUser.displayInfo();
@@ -263,7 +263,7 @@ public class Main {
 			return;
 		}
 
-		User selectedUser = linearSearch(users, searchUser);
+		User selectedUser = findUser(users, searchUser);
 
 		if (selectedUser == null) {
 			System.out.println();
@@ -286,30 +286,29 @@ public class Main {
 
 	public static void deleteUser() {
 		System.out.println();
-		String userID = readLine("Enter User ID or Last Name to delete (type cancel to return): ");
+		
+		String searchUser = readLine("Enter User ID or Last Name to delete (type cancel to return): ");
 
-		if (userID.equalsIgnoreCase("cancel")) {
-			return;
-		}
+		if (searchUser.equalsIgnoreCase("cancel")) {
+	        return;
+	    }
 
-		Iterator<User> iterator = users.iterator();
+	    User selectedUser = findUser(users, searchUser);
 
-		while (iterator.hasNext()) {
-			User user = iterator.next();
+	    if (selectedUser == null) {
+	        System.out.println("\nUser not found.");
+	        return;
+	    }
 
-			if (user.getUserID().equalsIgnoreCase(userID) || user.getLastName().equalsIgnoreCase(userID)) {
-				boolean confirm = readYesNo("Are you sure you want to delete " + user.getFullName() + " (" + user.getUserID() + ")"
-						+ "? (Y/N): ");
+	    boolean confirm = readYesNo(
+	            "Are you sure you want to delete " + selectedUser.getFullName()
+	                    + " (" + selectedUser.getUserID() + ")? (Y/N): "
+	    );
 
-				if (confirm) {
-					iterator.remove();
-					System.out.println("User successfully deleted.");
-					return;
-				}
-			}
-		}
-
-		System.out.println("User not found.");
+	    if (confirm) {
+	        users.remove(selectedUser);
+	        System.out.println("User successfully deleted.");
+	    }
 	}
 
 	// =========================== billing options ===========================
@@ -333,7 +332,7 @@ public class Main {
 	public static void generateBill() {
        try {
            String searchUser = readLine("Enter User ID or Last name: ");
-           User selectedUser = linearSearch(users, searchUser);
+           User selectedUser = findUser(users, searchUser);
 
            if (selectedUser == null || selectedUser.getSubscription() == null) {
                System.out.println("User not found or has no subscription.");
@@ -350,7 +349,7 @@ public class Main {
 
            System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
            displayDiscounts();
-           int discountChoice = readInt("\nSelect discount: ", 1, 5);
+           int discountChoice = readChoice("\nSelect discount: ", 1, 5);
            Discount discount = Discount.values()[discountChoice - 1];
 
            System.out.print("Amount Paid: ");
@@ -374,7 +373,7 @@ public class Main {
 
 	public static void displayUserBills() {
 		String searchUser = readLine("Enter User ID or Last name: ");
-		User selectedUser = linearSearch(users, searchUser);
+		User selectedUser = findUser(users, searchUser);
 
 		if (selectedUser != null) {
 			System.out.println(selectedUser.getUserID() + " | " + selectedUser.getFullName());
@@ -429,7 +428,7 @@ public class Main {
 
 	public static void payBill() {
 		String searchUser = readLine("Enter User ID or Last name: ");
-		User selectedUser = linearSearch(users, searchUser);
+		User selectedUser = findUser(users, searchUser);
 
 		if (selectedUser != null) {
 			for (Bill bill : selectedUser.getBills()) {
@@ -588,18 +587,52 @@ public class Main {
 		return prefix + generatedID;
 	}
 
-	public static User linearSearch(LinkedList<User> list, String query) {
-		for (User user : list) {
-			if (user.getUserID().equalsIgnoreCase(query)
-					|| user.getLastName().equalsIgnoreCase(query)) {
+	public static User findUser(LinkedList<User> list, String query) {
 
-				return user;
-			}
-		}
+	    LinkedList<User> matches = new LinkedList<>();
+	    Iterator<User> iterator = list.iterator();
 
-		return null;
+	    while (iterator.hasNext()) {
+	        User user = iterator.next();
+
+	        if (user.getUserID().equalsIgnoreCase(query)) {
+	            return user;
+	        }
+
+	        if (user.getLastName().equalsIgnoreCase(query)) {
+	            matches.add(user);
+	        }
+	    }
+
+	    if (matches.isEmpty()) {
+	        return null;
+	    }
+
+	    if (matches.size() == 1) {
+	        return matches.getFirst();
+	    }
+
+	    System.out.println("\nMultiple users found:");
+
+	    for (User user : matches) {
+	        System.out.println(user.getUserID() + " - " + user.getFullName());
+	    }
+
+	    String userID = readLine("\nEnter User ID: ");
+
+	    iterator = matches.iterator();
+
+	    while (iterator.hasNext()) {
+	        User user = iterator.next();
+
+	        if (user.getUserID().equalsIgnoreCase(userID)) {
+	            return user;
+	        }
+	    }
+
+	    return null;
 	}
-
+	
 	public static void displayPlans() {
 		int i = 1;
 
