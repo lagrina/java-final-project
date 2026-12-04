@@ -397,7 +397,8 @@ public class Main {
 			System.out.println(e.getMessage());
 		}
 	}
-public static void displayUserBills() {
+	
+	public static void displayUserBills() {
 		String searchUser = readLine("Enter User ID or Last name: ");
 		User selectedUser = findUser(users, searchUser);
 
