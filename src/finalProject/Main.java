@@ -51,22 +51,20 @@ public class Main {
 		while (true) {
 			System.out.println("\n=== User Management ===");
 			System.out.println("1. Add new user and subscription");
-			System.out.println("2. List users");
-			System.out.println("3. View user directory");
-			System.out.println("4. Sort by outstanding balance (highest to lowest)");
-			System.out.println("5. Fetch user info");
-			System.out.println("6. Show user subscription");
-			System.out.println("7. Delete existing user");
+			System.out.println("2. View user directory");
+			System.out.println("3. Sort by outstanding balance (highest to lowest)");
+			System.out.println("4. Fetch user info");
+			System.out.println("5. Show user subscription");
+			System.out.println("6. Delete existing user");
 			System.out.println("0. Back to main menu");
 
-			switch (readChoice("Select choice: ", 0, 7)) {
+			switch (readChoice("Select choice: ", 0, 6)) {
 				case 1 -> createUser();
-				case 2 -> displayUsers();
-				case 3 -> displayUserDirectory();
-				case 4 -> sortUsersByOutstandingBalance();
-				case 5 -> displayUserDetails();
-				case 6 -> displayUserSubscription();
-				case 7 -> deleteUser();
+				case 2 -> displayUserDirectory();
+				case 3 -> sortUsersByOutstandingBalance();
+				case 4 -> displayUserDetails();
+				case 5 -> displayUserSubscription();
+				case 6 -> deleteUser();
 				case 0 -> {
 					return;
 				}
@@ -126,27 +124,6 @@ public class Main {
 		System.out.println("New " + (userType == 1 ? "Premium" : "Regular") + " User added Successfully!");
 
 		System.out.print("Press enter to return to user menu...");
-		input.nextLine();
-	}
-
-	public static void displayUsers() {
-		System.out.println();
-
-		if (users.isEmpty()) {
-			System.out.println("User is empty, please add a user.");
-			return;
-		}
-
-		System.out.println("=-=-= Users List =-=-=");
-
-		int counter = 1;
-
-		for (User user : users) {
-			System.out.println(counter + ". " + user.getUserID() + " (" + user.getFullName() + ")");
-			counter++;
-		}
-
-		System.out.println("Press enter to return to the menu.");
 		input.nextLine();
 	}
 
