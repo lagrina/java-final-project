@@ -58,7 +58,7 @@ public class Main {
             System.out.println("1. Add new user and subscription");
             System.out.println("2. List users");
             System.out.println("3. View user directory");
-            System.out.println("4. Sort by outstanding balance (highest to lowest)");
+            System.out.println("4. Sort users by outstanding balance (highest to lowest)");
             System.out.println("5. Fetch user info");
             System.out.println("6. Show user subscription");
             System.out.println("7. Delete existing user");
