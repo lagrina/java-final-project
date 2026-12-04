@@ -56,16 +56,18 @@ public class Main {
 			System.out.println("3. Sort by outstanding balance (highest to lowest)");
 			System.out.println("4. Fetch user info");
 			System.out.println("5. Show user subscription");
-			System.out.println("6. Delete existing user");
+			System.out.println("6. Edit user plan");
+			System.out.println("7. Delete existing user");
 			System.out.println("0. Back to main menu");
 
-			switch (readChoice("Select choice: ", 0, 6)) {
+			switch (readChoice("Select choice: ", 0, 7)) {
 				case 1 -> createUser();
 				case 2 -> displayUserDirectory();
 				case 3 -> sortUsersByOutstandingBalance();
 				case 4 -> displayUserDetails();
 				case 5 -> displayUserSubscription();
-				case 6 -> deleteUser();
+				case 6 -> changePlan();
+				case 7 -> deleteUser();
 				case 0 -> {
 					return;
 				}
@@ -269,6 +271,50 @@ public class Main {
 
 		System.out.println("Press enter to return to the menu.");
 		input.nextLine();
+	}
+	
+	public static void changePlan() {
+		String searchUser = readLine("Enter User ID or Last Name (type cancel to return): ");
+
+		if (searchUser.equalsIgnoreCase("cancel")) {
+			return;
+		}
+
+		User selectedUser = findUser(users, searchUser);
+
+		if (selectedUser == null) {
+			System.out.println("\nUser not found.");
+			return;
+		}
+
+		Subscription subscription = selectedUser.getSubscription();
+
+		if (subscription == null) {
+			System.out.println("\nUser has no active subscription.");
+			return;
+		}
+
+		System.out.println("\nCurrent plan: " + subscription.getNetworkBandwidth());
+
+		System.out.println("\n=-=-= Subscription Plans =-=-=");
+		displayPlans();
+
+		int choice = readChoice("Select new plan: ", 1, 5);
+		NetworkBandwidth newPlan = NetworkBandwidth.values()[choice - 1];
+
+		if (newPlan == subscription.getNetworkBandwidth()) {
+			System.out.println("User is already on this plan.");
+			return;
+		}
+
+		if (!readYesNo("Change " + selectedUser.getFullName() + " to " + newPlan + "? (Y/N): ")) {
+			return;
+		}
+
+		subscription.setNetworkBandwidth(newPlan);
+
+		System.out.println("Subscription updated successfully!");
+		subscription.displayInfo();
 	}
 
 	public static void deleteUser() {
