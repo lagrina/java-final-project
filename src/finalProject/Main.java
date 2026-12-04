@@ -500,37 +500,45 @@ public class Main {
 		input.nextLine();
 	}
 
-	// ============ show subscription ==============
-	public static void showSubscription() {
-		System.out.println("\n=-=-= User Subscriptions =-=-=");
+    // ============ show subscription ==============
+    public static void showSubscription() {
+        System.out.println("\n=-=-= User Subscriptions =-=-=");
 
-		if (users.isEmpty()) {
-			System.out.println("\nNo registered users found, please add a user.");
-		} else {
-			for (User user : users) {
-				System.out.println();
-				System.out.println("\n=-=-= User Information =-=-=");
-				System.out.println("Name: " + user.getFullName());
-				System.out.println("User ID: " + user.getUserID());
-				System.out.println("User Type: " + user.getUserType());
+        if (users.isEmpty()) {
+            System.out.println("\nNo registered users found, please add a user.");
+        } else {
+            String searchUser = readLine("Enter User ID or Last Name (type cancel to return): ");
 
-				Subscription subscription = user.getSubscription();
+            if (!searchUser.equalsIgnoreCase("cancel")) {
+                User user = findUser(users, searchUser);
 
-				if (subscription != null) {
-					System.out.println("\n=-=-= Subscription Details =-=-=");
-					subscription.displayInfo();
-					subscription.displayInfo(user.getUserType());
-				} else {
-					System.out.println("No active subscription.");
-				}
+                if (user == null) {
+                    System.out.println("\nUser not found.");
+                } else {
+                    System.out.println();
+                    System.out.println("\n=-=-= User Information =-=-=");
+                    System.out.println("Name: " + user.getFullName());
+                    System.out.println("User ID: " + user.getUserID());
+                    System.out.println("User Type: " + user.getUserType());
 
-				System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
-			}
-		}
+                    Subscription subscription = user.getSubscription();
 
-		System.out.print("\nPress enter to return to main menu...");
-		input.nextLine();
-	}
+                    if (subscription != null) {
+                        System.out.println("\n=-=-= Subscription Details =-=-=");
+                        subscription.displayInfo();
+                        subscription.displayInfo(user.getUserType());
+                    } else {
+                        System.out.println("No active subscription.");
+                    }
+
+                    System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-");
+                }
+            }
+        }
+
+        System.out.print("\nPress enter to return to main menu...");
+        input.nextLine();
+    }
 	// =========================== SHOW ANNUAL REVENUE ============================
 
 	public static void showAnnualRevenue() {
