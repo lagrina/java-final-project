@@ -386,7 +386,7 @@ public class Main {
 	}
 	
 	public static void payBill() {
-		String searchUser = readLine("Enter User ID or Last name: ");
+		String searchUser = readLine("\nEnter User ID or Last name: ");
 		User selectedUser = findUser(users, searchUser);
 
 		if (selectedUser == null) {
