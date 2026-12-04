@@ -300,11 +300,13 @@ public class Main {
 			System.out.println("\n=== Billing Options ===");
 			System.out.println("1. Generate new bill");
 			System.out.println("2. Display bills for a user");
+			System.out.println("3. Pay bill");
 			System.out.println("0. Back");
 
-			switch (readChoice("Enter an option: ", 0, 2)) {
+			switch (readChoice("Enter an option: ", 0, 3)) {
 				case 1 -> generateBill();
 				case 2 -> displayUserBills();
+				case 3 -> payBill();
 				case 0 -> {
 					return;
 				}
@@ -408,17 +410,47 @@ public class Main {
 			}
 		}
 	}
-
+	
 	public static void payBill() {
 		String searchUser = readLine("Enter User ID or Last name: ");
 		User selectedUser = findUser(users, searchUser);
 
-		if (selectedUser != null) {
-			for (Bill bill : selectedUser.getBills()) {
-				bill.displayInfo();
-			}
-		} else {
+		if (selectedUser == null) {
 			System.out.println("User not found.");
+			return;
+		}
+
+		if (selectedUser.getTotalAmountDue() <= 0) {
+			System.out.println("This user has no unsettled bills.");
+			return;
+		}
+
+		double payment = readDouble("Enter payment amount: ");
+		System.out.print("Date Paid (dd/MM/yyyy): ");
+		LocalDate paymentDate = getFormattedDatePaid();
+
+		Queue<Bill> bills = selectedUser.getBills();
+		double remaining = payment;
+
+		while (remaining > 0 && !bills.isEmpty()) {
+			Bill oldest = bills.peek();
+			double applied = Math.min(remaining, oldest.getOutstandingBalance());
+
+			oldest.applyPayment(applied, paymentDate);
+			remaining -= applied;
+
+			if (oldest.isPaid()) {
+				bills.poll();
+				System.out.println(oldest.getBillId() + " fully paid and removed from the queue.");
+			} else {
+				System.out.printf("Partial payment. %s still has Php %.2f left.%n",
+						oldest.getBillId(), oldest.getOutstandingBalance());
+				break;
+			}
+		}
+
+		if (remaining > 0) {
+			System.out.printf("Change: Php %.2f%n", remaining);
 		}
 	}
 
