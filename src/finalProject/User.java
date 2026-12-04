@@ -1,5 +1,6 @@
 package finalProject;
 
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -91,6 +92,25 @@ public abstract class User {
     public abstract String getUserType();
 
     public abstract double getSubscriptionRate();
+	
+	public double settleOldBills(double paymentAmount, LocalDate paymentDate){
+		double remaining = paymentAmount;
+
+		for(Bill bill : bills){
+			if(remaining <= 0){
+				break;
+			}
+		
+		double balance= bill.calculateOutstandingBalance();
+		if(balance > 0){
+			double applied = Math.min(remaining, balance);
+			bill.applyPayment(applied, paymentDate);
+			remaining -= applied;
+			System.out.printf("Settled PHP %.2f toward oldest bill %s (Remaining Balance: PHP %.2f)%n", applied, bill.getBillId(), bill.getOutstandingBalance());
+		}
+	}
+	return remaining;
+}
 
     public void displayInfo() {
         System.out.println("\n=-=-= User Information =-=-=");
@@ -99,7 +119,7 @@ public abstract class User {
         System.out.println("Address: " + address);
 
         if (subscription != null) {
-            // System.out.println("Subscription: " + subscription.getSubscriptionName());
+            System.out.println("Subscription: " + subscription.getSubscriptionName());
         } else {
             System.out.println("Subscription: None");
         }
