@@ -8,6 +8,7 @@ public class Main {
 
 	public static final Scanner input = new Scanner(System.in);
 	public static final LinkedList<User> users = new LinkedList<>();
+	public static final LinkedList<Bill> paidBills = new LinkedList<>();
 	public static final String PROVINCE = "Iloilo";
 
 	public static LocalDate date;
@@ -412,8 +413,9 @@ public class Main {
 			remaining -= applied;
 
 			if (oldest.isPaid()) {
-				bills.poll();
-				System.out.println(oldest.getBillId() + " fully paid and removed from the queue.");
+			    paidBills.add(oldest);
+			    bills.poll();
+			    System.out.println(oldest.getBillId() + " fully paid and removed from the queue.");
 			} else {
 				System.out.printf("Partial payment. %s still has Php %.2f left.%n",
 						oldest.getBillId(), oldest.getOutstandingBalance());
@@ -520,14 +522,12 @@ public class Main {
 			} else {
 				LinkedList<Integer> availableYears = new LinkedList<>();
 
-				for (User user : users) {
-					for (Bill bill : user.getBills()) {
-						if (bill.getDatePaid() != null) {
-							int billYear = bill.getDatePaid().getYear();
+				for (Bill bill : paidBills) {
+					if (bill.getDatePaid() != null) {
+						int billYear = bill.getDatePaid().getYear();
 
-							if (!availableYears.contains(billYear)) {
-								availableYears.add(billYear);
-							}
+						if (!availableYears.contains(billYear)) {
+							availableYears.add(billYear);
 						}
 					}
 				}
@@ -544,10 +544,8 @@ public class Main {
 						AnnualServiceRevenue revenue = new AnnualServiceRevenue(year);
 						revenue.setRevenueId(revenueID);
 
-						for (User user : users) {
-							for (Bill bill : user.getBills()) {
-								revenue.addBill(bill);
-							}
+						for (Bill bill : paidBills) {
+							revenue.addBill(bill);
 						}
 
 						System.out.println("\nRevenue ID: " + revenueID);
@@ -555,16 +553,15 @@ public class Main {
 						System.out.printf("Annual revenue: PHP %.2f%n",
 								revenue.calculateTotalRevenue());
 
-
 						if (readYesNo("View a specific month's revenue? (Y/N): ")) {
-						    for (int i = 0; i < months.length; i++) {
-						        System.out.println((i + 1) + ". " + months[i]);
-						    }
+							for (int i = 0; i < months.length; i++) {
+								System.out.println((i + 1) + ". " + months[i]);
+							}
 
-						    int month = readChoice("\nEnter a month: ", 1, 12);
-						    System.out.printf("%s revenue: PHP %.2f%n",
-						            months[month - 1],
-						            revenue.calculateMonthlyRevenue(month));
+							int month = readChoice("\nEnter a month: ", 1, 12);
+							System.out.printf("%s revenue: PHP %.2f%n",
+									months[month - 1],
+									revenue.calculateMonthlyRevenue(month));
 						}
 					} else {
 						System.out.println("\nNo revenue records found for " + year + ".");
