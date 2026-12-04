@@ -186,9 +186,9 @@ public class Bill {
 		return hasPreviousMonthBill ? currentCutOff : previousCutOff;
 	}
 
-	public void applyPayment(double payment, LocalDate paymentDate) {
+	public double applyPayment(double payment, LocalDate paymentDate) {
 		if (payment <= 0 || this.outstandingBalance <= 0) {
-			return;
+			return 0;
 		}
 
 		// Apply 1% late fee once if Regular user pays after dueDate
@@ -202,15 +202,18 @@ public class Bill {
 					this.billId, lateFee, this.totalBill);
 		}
 
-		this.amountPaid += payment;
+		double applied = Math.min(payment, this.outstandingBalance);
+		this.amountPaid += applied;
 		this.outstandingBalance = Math.max(0, this.totalBill - this.amountPaid);
 
 		if (this.outstandingBalance == 0) {
 			this.isPaid = true;
 			this.datePaid = paymentDate;
 		}
+
+		return applied;
 	}
-	
+
 	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		System.out.println("\n=-=-=-=-= Bill Information =-=-=-=-=");
