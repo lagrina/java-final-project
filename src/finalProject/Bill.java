@@ -129,7 +129,8 @@ public class Bill {
 	}
 
 	public double calculateChange(){
-		return this.getAmountPaid() - calculateTotalBill();
+		double change = amountPaid - calculateTotalBill();
+		return Math.max(0, change);
 	}
 
 	// Automatic due date: 30th of month or end of February (steps back 1 month if cutoff not yet reached)
@@ -171,8 +172,10 @@ public class Bill {
 		Main.printField("Change", String.format("Php %.2f" , this.calculateChange()));
 		Main.printField("Outstanding Balance", String.format("Php %.2f", this.outstandingBalance));
 		Main.printField("Status", isPaid ? "PAID" : "UNPAID");
+		Main.printField("Due Date: ", getDueDate() != null ? getDueDate().format(formatter) : "Due date not available.");
 		if (this.datePaid != null) {
 			Main.printField("Date Paid", datePaid.format(formatter));
 		}
+
 	}
 }

@@ -318,13 +318,11 @@ public class Main {
 			System.out.println("\n=== Billing Options ===");
 			System.out.println("1. Generate new bill");
 			System.out.println("2. Display bills for a user");
-			System.out.println("3. Display bills by date");
 			System.out.println("0. Back");
 
-			switch (readChoice("Enter an option: ", 0, 3)) {
+			switch (readChoice("Enter an option: ", 0, 2)) {
 			case 1 -> generateBill();
 			case 2 -> displayUserBills();
-			case 3 -> displayBillsByDate();
 			case 0 -> {
 				return;
 			}
@@ -333,40 +331,46 @@ public class Main {
 	}
 
 	public static void generateBill() {
-		String searchUser = readLine("Enter User ID or Last name: ");
-		User selectedUser = linearSearch(users, searchUser);
+       try {
+           String searchUser = readLine("Enter User ID or Last name: ");
+           User selectedUser = linearSearch(users, searchUser);
 
-		if (selectedUser == null || selectedUser.getSubscription() == null) {
-			System.out.println("User not found or has no subscription.");
-			return;
-		}
+           if (selectedUser == null || selectedUser.getSubscription() == null) {
+               System.out.println("User not found or has no subscription.");
+               return;
+           }
 
-		System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
-		displayDiscounts();
+           double totalOutstanding = selectedUser.getTotalAmountDue();
 
-		int discountChoice = readChoice("\nSelect discount: ", 1, 5);
+           if (totalOutstanding > selectedUser.getSubscriptionRate()) {
+               throw new IllegalArgumentException(
+                       String.format("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).",
+                               totalOutstanding, selectedUser.getSubscriptionRate()));
+           }
 
-		Discount discount = Discount.values()[discountChoice - 1];
+           System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
+           displayDiscounts();
+           int discountChoice = readInt("\nSelect discount: ", 1, 5);
+           Discount discount = Discount.values()[discountChoice - 1];
 
-		double totalBill = selectedUser.getSubscriptionRate();
-		double outstandingBalance = selectedUser.getSubscriptionRate();
-		
-		System.out.print("Amount Paid: ");
-		double amountPaid = readDouble("Amount paid: ");
+           System.out.print("Amount Paid: ");
+           double amountPaid = input.nextDouble();
+           input.nextLine();
 
-		System.out.println("\n=-=-= Billing Date =-=-=");
-		LocalDate dueDate = Bill.getDueDate(selectedUser);
-		
-		System.out.print("Date Paid: ");
-		LocalDate datePaid = getFormattedDatePaid();
-		String billID = generateID("BILL");
-		
-		Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
-		selectedUser.addBill(bill);
-		
-		System.out.println("Bill added.");
-		bill.displayInfo();
-	}
+           System.out.println("\n=-=-= Billing Date =-=-=");
+           LocalDate dueDate = Bill.getDueDate(selectedUser);
+           System.out.print("Date Paid: ");
+           LocalDate datePaid = getFormattedDatePaid();
+           String billID = generateID("BILL");
+  
+           Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
+           selectedUser.addBill(bill);
+           System.out.println("Added bill");
+           bill.displayInfo();
+       } catch (IllegalArgumentException e) {
+           System.out.println(e.getMessage());
+       }
+   }
 
 	public static void displayUserBills() {
 		String searchUser = readLine("Enter User ID or Last name: ");
