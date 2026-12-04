@@ -403,30 +403,12 @@ public class Main {
 		System.out.print("Date Paid (dd/MM/yyyy): ");
 		LocalDate paymentDate = getFormattedDatePaid();
 
-		Queue<Bill> bills = selectedUser.getBills();
-		double remaining = payment;
-
-		// ---> REPLACE YOUR OLD WHILE LOOP WITH THIS <---
-		while (remaining > 0 && !bills.isEmpty()) {
-			Bill oldest = bills.peek();
-			double applied = oldest.applyPayment(remaining, paymentDate);
-			remaining -= applied;
-
-			if (oldest.isPaid()) {
-				bills.poll();
-				System.out.println(oldest.getBillId() + " fully paid.");
-			} else {
-				System.out.printf("Partial payment. %s still has Php %.2f left.%n",
-						oldest.getBillId(), oldest.getOutstandingBalance());
-				break;
-			}
-		}
+		double remaining = selectedUser.settleOldBills(payment, paymentDate);
 
 		if (remaining > 0) {
 			System.out.printf("Change: Php %.2f%n", remaining);
 		}
 	}
-
 	public static LocalDate getFormattedDatePaid() {
 		DateTimeFormatter inputDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		String userInput = input.nextLine().trim();
