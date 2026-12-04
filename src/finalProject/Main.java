@@ -314,7 +314,7 @@ public class Main {
 			System.out.println("2. Display bills for a user");
 			System.out.println("0. Back");
 
-			switch (readChoice("Enter an option: ", 0, 3)) {
+			switch (readChoice("Enter an option: ", 0, 2)) {
 			case 1 -> generateBill();
 			case 2 -> displayUserBills();
 			case 0 -> {
