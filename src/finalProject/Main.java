@@ -106,7 +106,7 @@ public class Main {
 		int bandwidth = readChoice("Select plan: ", 1, 5);
 		NetworkBandwidth bandwidthChoice = NetworkBandwidth.values()[bandwidth - 1];
 
-		String userID = generateID("USER");
+		String userID = generateID("USER") + "-" + (userType == 1 ? "P" : "R");
 		String subscriptionID = generateID("SUB");
 
 		Subscription subscription = new Subscription(subscriptionID, bandwidthChoice);
@@ -383,7 +383,7 @@ public class Main {
 
 			System.out.println("\n=-=-= Billing Date =-=-=");
 			LocalDate dueDate = Bill.getDueDate(selectedUser);
-			System.out.print("Date Paid: ");
+			System.out.print("Date Paid (dd/MM/yyyy): ");
 			LocalDate datePaid = getFormattedDatePaid();
 
 			String billID = generateID("BILL");
@@ -420,7 +420,7 @@ public class Main {
 	}
 
 	public static void displayBillsByDate() {
-		System.out.println("Enter a year: ");
+		System.out.println("Enter a year (yyyy): ");
 		int year = input.nextInt();
 
 		for (User user : users) {
@@ -556,7 +556,7 @@ public class Main {
 				} else {
 					System.out.println("\n=-=-=- Available years: -=-=-=");
 					System.out.println(availableYears);
-					int year = readChoice("\nEnter a year from the list: ", 1, 9999);
+					int year = readChoice("\nEnter a year from the list (yyyy): ", 1, 9999);
 
 					if (availableYears.contains(year)) {
 						String revenueID = generateID("ASR");
