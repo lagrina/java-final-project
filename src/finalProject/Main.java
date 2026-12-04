@@ -373,58 +373,31 @@ public class Main {
 
 			double totalOutstanding = selectedUser.getTotalAmountDue();
 
-			if (totalOutstanding > selectedUser.getSubscriptionRate()){
-				System.out.printf("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f).%n",
-						totalOutstanding, selectedUser.getSubscriptionRate());
-				System.out.println("Oldest unpaid bills must be settled first.");
-
-				if (!readYesNo("Do you want to settle the oldest bills now? (Y/N): ")) {
-					return;
-				}
-
-				double settlementAmount = readDouble("Enter payment amount for oldest bills: ");
-				System.out.print("Date Paid (dd/MM/yyyy): ");
-				LocalDate settlementDate = getFormattedDatePaid();
-
-				selectedUser.settleOldBills(settlementAmount, settlementDate);
-
-				// Re-check if remaining outstanding balance is still above the subscription rate
-				if (selectedUser.getTotalAmountDue() > selectedUser.getSubscriptionRate()) {
-					System.out.printf("Remaining outstanding balance (Php %.2f) still exceeds subscription rate (Php %.2f). Cannot generate new bill.%n",
-							selectedUser.getTotalAmountDue(), selectedUser.getSubscriptionRate());
-					return;
-				}
-
-				System.out.println("Oldest bills settled! Proceeding to generate new bill...\n");
+			if (totalOutstanding > selectedUser.getSubscriptionRate()) {
+				throw new IllegalArgumentException(
+						String.format("Billing blocked: Outstanding balance (Php %.2f) exceeds subscription rate (Php %.2f). Oldest unpaid bills must be settled first.",
+								totalOutstanding, selectedUser.getSubscriptionRate()));
 			}
 
-			System.out.println("=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
+			System.out.println("\n=-=-=-=-=-= Offered Discounts =-=-=-=-=-=");
 			displayDiscounts();
-			int discountChoice = readChoice("\nSelect discount: ", 1, 5);
+			int discountChoice = readChoice("\nSelect discount: ", 1, Discount.values().length);
 			Discount discount = Discount.values()[discountChoice - 1];
 
-			System.out.print("Amount Paid: ");
-			double amountPaid = input.nextDouble();
-			input.nextLine();
-
-			System.out.println("\n=-=-= Billing Date =-=-=");
 			LocalDate dueDate = Bill.getDueDate(selectedUser);
-			System.out.print("Date Paid (dd/MM/yyyy): ");
-			LocalDate datePaid = getFormattedDatePaid();
-
 			String billID = generateID("BILL");
-			Bill bill = new Bill(billID, discount, selectedUser, amountPaid, dueDate, datePaid);
+
+			// Bill is generated as unpaid (amountPaid = 0.0, datePaid = null)
+			Bill bill = new Bill(billID, discount, selectedUser, 0.0, dueDate, null);
 			selectedUser.addBill(bill);
 
-			System.out.println("Added bill");
+			System.out.println("\nBill generated successfully!");
 			bill.displayInfo();
 		} catch (IllegalArgumentException e) {
 			System.out.println(e.getMessage());
 		}
-
 	}
-
-	public static void displayUserBills() {
+public static void displayUserBills() {
 		String searchUser = readLine("Enter User ID or Last name: ");
 		User selectedUser = findUser(users, searchUser);
 
