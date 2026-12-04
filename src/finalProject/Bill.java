@@ -51,6 +51,22 @@ public class Bill {
 	public void setUser(User user) {
 		this.user = user;
 	}
+	
+	public Subscription getSubscription() {
+		return subscription;
+	}
+
+	public void setSubscription(Subscription subscription) {
+		this.subscription = subscription;
+	}
+
+	public Discount getDiscount() {
+		return discount;
+	}
+
+	public void setDiscount(Discount discount) {
+		this.discount = discount;
+	}
 
 	public double getAmountPaid() {
 		return amountPaid;
