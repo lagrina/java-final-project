@@ -59,7 +59,7 @@ public class Main {
 			System.out.println("7. Delete existing user");
 			System.out.println("0. Back to main menu");
 
-			switch (readChoice("Select choice: ", 0, 6)) {
+			switch (readChoice("Select choice: ", 0, 7)) {
 				case 1 -> createUser();
 				case 2 -> displayUserDirectory();
 				case 3 -> sortUsersByOutstandingBalance();
