@@ -15,6 +15,7 @@ public class Bill {
 	private boolean isPaid;
 	private LocalDate datePaid;
 	private LocalDate dueDate;
+	private boolean lateFeeApplied = false;
 
 	public Bill(String billId, Discount discount, User user, double amountPaid, LocalDate dueDate, LocalDate datePaid) {
 		this.billId = billId;
@@ -185,18 +186,31 @@ public class Bill {
 		return hasPreviousMonthBill ? currentCutOff : previousCutOff;
 	}
 
-	public void applyPayment(double payment, LocalDate paymentDate){
-		if(payment <= 0 || this.outstandingBalance <= 0){
+	public void applyPayment(double payment, LocalDate paymentDate) {
+		if (payment <= 0 || this.outstandingBalance <= 0) {
 			return;
 		}
+
+		// Apply 1% late fee once if Regular user pays after dueDate
+		boolean isRegular = this.user.getUserType().equalsIgnoreCase("REGULAR");
+		if (!lateFeeApplied && isRegular && paymentDate != null && this.dueDate != null && paymentDate.isAfter(this.dueDate)) {
+			double lateFee = calculateAdditionalFee();
+			this.totalBill += lateFee;
+			this.outstandingBalance += lateFee;
+			this.lateFeeApplied = true;
+			System.out.printf("Late payment detected for %s! Added 1%% late fee: Php %.2f (New Total: Php %.2f)%n",
+					this.billId, lateFee, this.totalBill);
+		}
+
 		this.amountPaid += payment;
 		this.outstandingBalance = Math.max(0, this.totalBill - this.amountPaid);
-		if(this.outstandingBalance == 0){
+
+		if (this.outstandingBalance == 0) {
 			this.isPaid = true;
 			this.datePaid = paymentDate;
 		}
 	}
-
+	
 	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		System.out.println("\n=-=-=-=-= Bill Information =-=-=-=-=");
