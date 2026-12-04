@@ -1,23 +1,6 @@
 # ISP Billing System
 
-A console-based billing system for an internet service provider, written in Java as an Object-Oriented Programming final project. It manages customers, their internet subscriptions, monthly and annual bills, discounts, and yearly revenue reports.
-
-> Package: `finalProject` · Language: Java · Interface: command line
-
----
-
-## Table of Contents
-
-- [Features](#features)
-- [Plans and Rates](#plans-and-rates)
-- [Billing Rules](#billing-rules)
-- [Project Structure](#project-structure)
-- [Class Diagram](#class-diagram)
-- [OOP Concepts Used](#oop-concepts-used)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Known Limitations](#known-limitations)
-- [Authors](#authors)
+A console-based billing system for an internet service provider, written in Java for our partial fulfillment for DSA and OOP It manages customers, their internet subscriptions, monthly and annual bills, discounts, and yearly revenue reports.
 
 ---
 
@@ -234,42 +217,6 @@ classDiagram
 - **Collections**: `LinkedList` and `Queue` store users and bills, and `Comparator`s drive the directory sorting.
 
 ---
-
-## Getting Started
-
-### Requirements
-
-- **JDK 14 or newer**. The code uses switch expressions.
-
-### Compile and run
-
-From the repository root:
-
-```bash
-# compile
-javac -d out src/finalProject/*.java
-
-# run
-java -cp out finalProject.Main
-```
-
-You can also import the project into Eclipse or IntelliJ IDEA, mark `src` as the source folder, and run `finalProject.Main`.
-
----
-
-## Usage
-
-The program is menu-driven. Type the number of an option and press Enter.
-
-```
-1. User Management
-2. Billing Options
-3. View Plans and Rate
-4. View User Subscription and Benefits
-5. View Annual Service Revenue
-0. Exit
-```
-
 **Typical flow**
 
 1. Open **User Management** and add a user. Pick the account type, enter the name and address, and choose a plan. A User ID and subscription ID are generated automatically.
@@ -290,16 +237,3 @@ The program is menu-driven. Type the number of an option and press Enter.
 - Province is hardcoded to Iloilo.
 
 ---
-
-## Authors
-
-<!-- Replace with your team's names and GitHub profiles -->
-- Name 1 ([@username](https://github.com/username))
-- Name 2 ([@username](https://github.com/username))
-
----
-
-## License
-
-<!-- Add a license if you want one, e.g. MIT. Otherwise delete this section. -->
-This project was made for educational purposes.
