@@ -161,6 +161,18 @@ public class Bill {
 		return hasPreviousMonthBill ? currentCutOff : previousCutOff;
 	}
 
+	public void applyPayment(double payment, LocalDate paymentDate){
+		if(payment <= 0 || this.outstandingBalance <= 0){
+			return;
+		}
+		this.amountPaid += payment;
+		this.outstandingBalance = Math.max(0, this.totalBill - this.amountPaid);
+		if(this.outstandingBalance == 0){
+			this.isPaid = true;
+			this.datePaid = paymentDate;
+		}
+	}
+
 	public void displayInfo() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		System.out.println("\n=-=-=-=-= Bill Information =-=-=-=-=");
@@ -172,7 +184,7 @@ public class Bill {
 		Main.printField("Change", String.format("Php %.2f" , this.calculateChange()));
 		Main.printField("Outstanding Balance", String.format("Php %.2f", this.outstandingBalance));
 		Main.printField("Status", isPaid ? "PAID" : "UNPAID");
-		Main.printField("Due Date: ", getDueDate() != null ? getDueDate().format(formatter) : "Due date not available.");
+		Main.printField("Due Date ", getDueDate() != null ? getDueDate().format(formatter) : "Due date not available.");
 		if (this.datePaid != null) {
 			Main.printField("Date Paid", datePaid.format(formatter));
 		}
