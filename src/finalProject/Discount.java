@@ -22,13 +22,4 @@ public enum Discount {
 		this.description = description;
 		this.discountRate = discountRate;
 	}
-
-	public double getTotalDiscount() {
-		// Formula needed...
-		return 0;
-	}
-
-	public void displayInfo() {
-		System.out.println("");
-	}
 }
